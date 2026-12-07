@@ -17,13 +17,66 @@ This is a **clickable prototype with sample data**. There's no backend, no login
 
 ## Visual direction
 
-<!-- PASTE THE CHOSEN DIRECTION BLOCK HERE -->
+**Chosen: "Game Day" colors and type, in the layout of Jon's Grant Helper project** (dashboard slides 8–16 of his Canva deck). Mockups exist; if you have them as screenshots, attach them to your first prompt.
+
+**Mood:** energetic and proud. Kids are athletes, not charity cases. It should feel like a team locker room or a sports broadcast, but calm and friendly.
+
+**Colors** (exact; contrast-checked):
+
+| Role | Name | Hex |
+|---|---|---|
+| Page background | Chalk | `#F3F3EC` |
+| Cards | White | `#FFFFFF` |
+| Primary | Pitch Green | `#0B5D3B` |
+| Primary dark | Deep Pitch | `#063D27` |
+| Accent | Volt | `#D4F53C` |
+| Text | Ink | `#111827` |
+| Muted text | Slate | `#4B5563` |
+| Card tint 1 | Volt tint | `#EDF5C8` |
+| Card tint 2 | Turf tint | `#DDEEE3` |
+| Success | | `#166534` on `#DCFCE7` |
+| Waiting | | `#92400E` on `#FEF3C7` |
+
+- Volt is a **fill** (buttons, chips, highlights) or text on Pitch Green only. Never Volt text on a light background.
+
+**Type:**
+- Display (headings, big numbers, labels): **Barlow Condensed** 700–800. Short labels are uppercase with letter-spacing ("KIDS WAITING").
+- Body: **Inter** 400–600. Inter is never the display face.
+
+**Shape:**
+- Cards, buttons, chips and nav pills have **cut ("chamfered") corners**, like jersey numbers and scoreboard plates: 8 px on small things, 14–16 px on cards.
+- Cards have no drop shadows; they stand out by tone alone.
+
+**Texture:**
+- The page background is Chalk with **faint diagonal hairline stripes** (a mowed-field look, at most 8% opacity).
+- The greeting card has faint **concentric circles** in one corner, like a center circle.
+- **No color-gradient washes.**
+
+**Layout** (from Grant Helper):
+- **Phone (below 900 px):**
+  - a header (wordmark + "My activity")
+  - cards stacked in one column
+  - a footer ("For hubs" · "About" · "Reset demo")
+- **Laptop (900 px and up):**
+  - a **left sidebar**: wordmark, nav links (Home, Ask for gear, Give gear with a Volt count chip "23", My activity, For hubs, About), a Pitch Green card ("Every season, good cleats sit in closets while kids sit out." + a QR code to the live site + "Scan to try it on your phone"), and "Reset demo" at the bottom. The active link is a Pitch Green cut-corner pill with white text.
+  - **Home** is a grid of cards in different sizes and tints.
+  - **Step flows and passes** sit in a centered 560 px column.
+  - **My activity and Hub desk** show two columns.
+
+**Patterns** (from Grant Helper):
+- **Big numbers** with segmented progress bars and small legends.
+- **"Fits N of N" checklists** with check icons.
+- **Highlighted counts in headlines:** the number sits on a Volt highlight.
+
+**Motion:**
+- Quick and snappy (150–250 ms). The big number on the reveal counts up. A small confetti burst plays on "It fits!".
+- All of it is off under `prefers-reduced-motion`.
 
 ## Hard rules
 
 ### Layout
-- **Mobile-first at 390 px wide.**
-- On wider screens, center the app in a column no more than 440 px wide, with the page background around it.
+- **Two layouts.** The phone layout is designed at 390 px. The laptop layout (900 px and up) has the sidebar described in "Visual direction".
+- Check both in the preview. The phone layout must work at 320 px.
 
 ### Stack
 - React + TypeScript + Tailwind.
@@ -33,7 +86,7 @@ This is a **clickable prototype with sample data**. There's no backend, no login
 
 ### File names (must match exactly, because the code will be ported into another repo)
 - **Screens**, one per file in `components/screens/`: `HomeScreen`, `NeedGearFlow`, `PickupPassScreen`, `GiveGearFlow`, `DropoffPassScreen`, `ActivityScreen`, `HubDeskScreen`, `AboutScreen`.
-- **Shared pieces** in `components/pib/`: `AppHeader`, `AppFooter`, `StatTile`, `BigChoiceButton`, `StepHeader`, `OptionTile`, `SizeChip`, `HubCard`, `StatusChip`, `StatusTimeline`, `CodePass`, `ActivityCard`, `DemandReveal`.
+- **Shared pieces** in `components/pib/`: `AppHeader`, `AppFooter`, `SideNav`, `StatTile`, `BigChoiceButton`, `StepHeader`, `SegmentedBar`, `OptionTile`, `SizeChip`, `HubCard`, `StatusChip`, `StatusTimeline`, `CodePass`, `ActivityCard`, `DemandReveal`, `MatchChecklist`.
 
 ### Data
 - All sample data lives in `data/seed.ts`, using the types in `data/types.ts` (below). Don't invent other data shapes.
@@ -46,7 +99,7 @@ This is a **clickable prototype with sample data**. There's no backend, no login
 - WCAG AA text contrast.
 - Tap targets at least 44 px.
 - Every input has a visible label.
-- Visible focus rings.
+- Visible focus rings. On cut-corner elements, draw focus **inside** as a two-tone ring: inset 3 px Ink plus inset 5 px Volt. `clip-path` hides normal outlines.
 - Status is always shown with an **icon and text**, never color alone.
 - Respect `prefers-reduced-motion`.
 
@@ -118,14 +171,22 @@ export interface Donation { id: string; code: string; sport: SportId; itemId: st
 
 ## Screens
 
-**HomeScreen**
-- The wordmark "Pass It Back" and the tagline "Outgrown gear → a kid who needs it."
-- Two `StatTile`s: "**23** kids waiting" and "**41** items ready".
-- Two big `BigChoiceButton`s: **"I need gear"** and **"I have gear to give"**.
-- A "How it works" row with three steps: Ask · Give · Pick up at a hub.
-- `AppFooter` with "For hubs", "About" and "Reset demo".
+**HomeScreen** is a dashboard of cards. The phone stacks them in this order. The laptop arranges them in two rows: greeting (wide) + scoreboard, then most needed + hubs + how it works.
+1. **Greeting card** (white):
+   - **Heading:** "Good evening. **23 kids** near you need gear.", with "23 kids" on a Volt highlight.
+   - **Line:** "Outgrown gear, matched by size and picked up at a hub nearby. No forms, no paperwork."
+   - **Buttons:** "**I need gear**" (Pitch Green) and "**I have gear to give**" (Volt).
+2. **"Right now" scoreboard** (Pitch Green):
+   - two huge Volt numbers, **23** "KIDS WAITING" and **41** "ITEMS READY"
+   - "Sample data · resets anytime"
+   - "4 hubs, all within 3 miles"
+3. **"Most needed right now"** (Volt tint):
+   - rows such as "Soccer cleats [4Y] · 3 kids", each with a 5-segment bar
+   - a link "Give one →"
+4. **"Hubs near you"** (Turf tint): the 4 hubs, each with its name, "kind · hours" and distance. A "Closest" chip on Eastside.
+5. **"How it works"** (white): 01 Ask "Pick a sport and a size." · 02 Give "See who needs your size." · 03 Pick up "Show your code at the hub."
 
-**NeedGearFlow** (family). Each step uses `StepHeader` ("Step 2 of 6", plus a Back button).
+**NeedGearFlow** (family). Each step uses `StepHeader`: a cut-corner Back button, the title, "Step 2 of 6", and a `SegmentedBar` with one segment per step.
 1. "What sport?": `OptionTile`s with icons.
 2. "What do they need?": the items for that sport.
 3. "What size?": a grid of `SizeChip`s.
@@ -148,7 +209,10 @@ Single-choice steps advance automatically right after a tap.
 2. "What are you giving?"
 3. "What size?" Each chip can show a small "4 waiting" badge.
 4. "What condition?": Like new / Good / Well-loved (still works). Include a note: "We can't pass on broken gear, helmets or mouthguards."
-5. **DemandReveal**, the hero moment of the app. A giant "**4**", then "kids near you need size **4Y cleats**", a row of 4 avatar circles showing initials, "Closest: Eastside Rec Center · 0.8 mi", and the button **"Pass it back →"**. With one kid: "1 kid near you needs size …". If nobody is waiting: "No one's waiting for this size yet. We'll hold it at a hub for the next kid who needs it.", with the button "Choose a hub →".
+5. **DemandReveal**, the hero moment of the app:
+   - **The hero card** (Pitch Green, cut corners): a giant Volt "**4**", then "KIDS NEAR YOU NEED" and "**SIZE 4Y CLEATS**" (in Volt), plus 4 Volt cut-corner squares with initials, like jersey patches.
+   - **Below it, a white `MatchChecklist` card:** "Matched by size · **3 of 3 fit**", a 3-segment bar, and the lines "✓ **Fits:** Soccer cleats", "✓ **Fits:** Size 4Y", "✓ **Fits:** Near you. Closest is Eastside Rec Center, 0.8 mi". Use lucide check icons, not emoji.
+   - **At the bottom:** the Volt button **"Pass it back →"**. With one kid: "1 kid near you needs size …". If nobody is waiting: "No one's waiting for this size yet. We'll hold it at a hub for the next kid who needs it.", with the button "Choose a hub →".
 6. "Where will you drop it off?": `HubCard`s sorted by "kids waiting here for this size", then by distance, with a badge like "1 kid waiting here".
 7. Review, then **"Get drop-off code"**.
 
@@ -160,7 +224,7 @@ Single-choice steps advance automatically right after a tap.
 - Once the family has said thanks, a highlighted card: Maya's family says: "Ready for Saturday's game!"
 
 **ActivityScreen**
-- Two sections, "Gear I asked for" and "Gear I gave", made of `ActivityCard`s.
+- Two sections, "Gear I asked for" and "Gear I gave", made of `ActivityCard`s. On the laptop layout they sit side by side.
 - Each card shows the item, size, hub, a `StatusChip` and the next action.
 - A request that's ready shows "Show pickup code" and **"It fits!"**. Tapping "It fits!" opens a choice of thank-you messages, each with a lucide icon: "It fits! Thank you!" (heart), "Ready for Saturday's game!" (trophy), "Can't stop wearing them" (smile).
 - A donation that's been thanked shows the thank-you.
@@ -170,7 +234,7 @@ Single-choice steps advance automatically right after a tap.
 **HubDeskScreen** (hub staff)
 - A hub picker, defaulting to Eastside.
 - A section "Expected drop-offs" listing each item and code with a **"Check in"** button. Tapping it shows the message "Checked in 4Y cleats. Matched to Maya: ready for pickup." (or "… Added to items ready." when no kid is waiting).
-- A section "Ready for pickup" listing each item, nickname and code.
+- A section "Ready for pickup" listing each item, nickname and code. On the laptop layout, the two sections sit side by side.
 - A code input labeled "Drop-off code". Its errors: "No drop-off with that code at this hub." and "That drop-off is already checked in."
 
 **AboutScreen**

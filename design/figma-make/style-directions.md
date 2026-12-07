@@ -1,5 +1,7 @@
 # Pass It Back: three visual directions
 
+> **Chosen (Dec 7):** **A · Game Day**, remixed with the layout of Jon's Grant Helper project: a sidebar, a grid of cards in different sizes, cut corners, segmented bars and "Fits" checklists. The final spec is under "Visual direction" in `Guidelines.md`. B and C are kept here for the documentation's design-process section.
+
 Pick one, or mix them ("A's type with B's colors"). Paste the block you choose into the **Visual direction** section of `Guidelines.md` in Figma Make. Each block is written to be pasted as-is.
 
 All three keep the same screens, layout and rules. Only the look changes. The contrast notes matter because "following design principles" is part of the grade.

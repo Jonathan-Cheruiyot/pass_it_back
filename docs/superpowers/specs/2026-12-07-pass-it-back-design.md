@@ -45,7 +45,7 @@
 ## 2. Goals, non-goals, anti-goals
 
 ### Goals
-- A clickable, public, mobile-first web prototype covering all three roles: **family** (asks), **donor** (gives) and **hub** (receives and hands off). It runs the full loop from request to "It fits" to a thank-you.
+- A clickable, public web prototype with a **phone layout and a laptop layout**, covering all three roles: **family** (asks), **donor** (gives) and **hub** (receives and hands off). It runs the full loop from request to "It fits" to a thank-you.
 - **The big moment:** when a donor enters what they have, the app shows how many kids nearby need that exact size ("4 kids near you need size 4Y cleats").
 - **Dignity and privacy by design:** no income forms or proof of need, the kid's nickname only, pickup at public hubs, and codes instead of home addresses. Families and donors never exchange contact details.
 - **A demo you can trust:** sample data is seeded, state survives a page refresh, and one tap resets everything.
@@ -123,7 +123,7 @@
 
 - **Build track:**
   - the working app in this repo: all screens, logic, sample data, tests
-  - deployed to GitHub Pages early, with plain but tidy styling
+  - deployed to GitHub Pages early, already styled with the chosen look's colors, fonts and shapes (Game Day in the Grant Helper layout, §5.9)
 
 - **Design track:**
   - pick a visual direction
@@ -158,7 +158,7 @@ There is no login. "My activity" shows everything created on *this device*. For 
 
 | Route | Screen (shared name) | Purpose | Core? |
 |---|---|---|---|
-| `#/` | `HomeScreen` | Two big buttons, "I need gear" and "I have gear to give"; live counts (kids waiting, items ready); a short "How it works" | Core |
+| `#/` | `HomeScreen` | A dashboard of cards. A greeting ("Good evening. **23 kids** near you need gear.") with the two big buttons "I need gear" and "I have gear to give"; the "Right now" scoreboard (kids waiting, items ready); "Most needed right now" (the sizes most kids are waiting for); "Hubs near you"; "How it works" | Core |
 | `#/need` | `NeedGearFlow` | Family request steps: sport → item → size → kid's nickname → hub → review → submit | Core |
 | `#/request/:id` | `PickupPassScreen` | QR + pickup code, hub address and hours, status chip, status timeline | Core |
 | `#/give` | `GiveGearFlow` | Donor steps: sport → item → size → condition → **demand reveal** → hub → review → submit | Core |
@@ -167,9 +167,18 @@ There is no login. "My activity" shows everything created on *this device*. For 
 | `#/hub` | `HubDeskScreen` | Hub staff view for a chosen hub. "Expected drop-offs" each have a **Check in** button. "Ready for pickup" items are listed. A small **code lookup** field accepts a drop-off code and shows a clear "No drop-off with that code at this hub" message. *(The code lookup is Claude's call.)* | Core |
 | `#/about` | `AboutScreen` | Why it matters (the stat, with its source), how it works, what's real and what's demo-only, the team | Nice-to-have |
 
-**Global UI:**
-- **Header:** logo (goes Home) and "My activity" (with a dot when something needs attention).
-- **Footer:** "For hubs" (Hub desk), "About", "Reset demo".
+**Global UI: two layouts, one app** (the layout of Jon's Grant Helper project; mockups on Jon's design canvas):
+- **Phone (below 900 px):** a header (logo and "My activity", with a dot when something needs attention), one column of content, and a footer ("For hubs", "About", "Reset demo").
+- **Laptop (900 px and up):** a left sidebar containing:
+  - the logo
+  - links Home, Ask for gear, Give gear (with a count of kids waiting), My activity, For hubs, About
+  - a dark card with the pitch line and a QR code to the live site, so showcase visitors can try it on their phones
+  - "Reset demo"
+
+  The main area holds:
+  - Home as a grid of cards
+  - step flows and passes in a centered 560 px column
+  - My activity and Hub desk as two side-by-side columns
 
 **Step flows** (`NeedGearFlow`, `GiveGearFlow`) share one pattern:
 - one question per step
@@ -213,9 +222,9 @@ HomeScreen                         GiveGearFlow: demand reveal
                                    └──────────────────────────────┘
 ```
 
-**On wide screens** (a laptop at the showcase), the app is a centered, phone-width column.
+**On wide screens** (a laptop at the showcase), the laptop layout above takes over.
 
-*Nice-to-have:* a desktop-only side panel with the pitch line and a QR code to the live site, so visitors can try it on their own phones.
+The QR pitch card is part of the sidebar, so it's core now, not a nice-to-have.
 
 ### 5.4 Data model
 
@@ -341,6 +350,12 @@ A Vitest test runs this same script against the store and asserts every number a
 **Safety:**
 - The give flow notes what we can't pass on: broken gear, helmets, mouthguards.
 
+**Shape and texture** (from Jon's Grant Helper layout, in Game Day colors):
+- **Cut corners:** cards, buttons and chips use them (`clip-path`), like jersey numbers and scoreboards.
+- **Focus rings:** `clip-path` hides outlines, so focus on those elements is drawn *inside* as a two-tone ring (ink plus Volt) that shows on both light and dark.
+- **Background:** chalk with faint diagonal hairline stripes (a mowed-field look).
+- **Progress and matching:** segmented bars show step progress and how many kids need a size. On the reveal, "Matched by size · 3 of 3 fit" lists each check with a ✓ (Grant Helper's "Fits 8 of 8 checks" pattern) to make the size-matching idea visible.
+
 **No machine-generated look** *(Claude's call: these rules come from the `CLAUDE.md` of Jon's Project 1)*:
 - No emoji anywhere in the UI. Icons are lucide line icons.
 - No gradient backgrounds.
@@ -377,7 +392,7 @@ A Vitest test runs this same script against the store and asserts every number a
 
 ### 5.9 Design track (Figma Make)
 
-1. **Pick a visual direction** (about 15 minutes, together). The plan offers three directions, each with a palette and fonts.
+1. **Pick a visual direction.** **Done:** Jon picked **A · Game Day**, remixed with the layout of his Grant Helper project (slides 8–16 of his Canva deck). It's already filled into `design/figma-make/Guidelines.md`.
 2. **Paste the blueprint into Make's `guidelines/Guidelines.md`.** It covers the screens, the shared names, the sample data, and the language and accessibility rules.
 3. **Generate with one master prompt** (all screens, mobile-first, the chosen direction).
 4. **Refine screen by screen,** grouping several changes into each prompt to save credits. Use Make's direct editing for small tweaks.
@@ -460,7 +475,7 @@ The live link is due at 11:59 PM, and the site can keep changing until Wednesday
 | Time | Jon (his laptop) | Evan + Sai (Evan's laptop) |
 |---|---|---|
 | 6:15–6:30 | **Kickoff, all three:** make the repo public, add Evan and Sai as collaborators, skim the plan, pick the visual direction | Same |
-| 6:30–9:00 | **Design track:** Guidelines.md → master prompt → screenshot the first draft → refinement prompts in demo order → push the Make repo and screenshot every screen | **Build track:** Claude Code (Sonnet) runs the build tasks: scaffold → deploy (**live link by about 7:00**) → data and store with tests → all screens, plain styling. Sai: optional paper sketches, keeps the WORKLOG, tests each deploy on a phone. |
+| 6:30–9:00 | **Design track:** Guidelines.md → master prompt → screenshot the first draft → refinement prompts in demo order → push the Make repo and screenshot every screen | **Build track:** Claude Code (Sonnet) runs the build tasks: scaffold → deploy (**live link by about 7:00**) → data and store with tests → all screens, in both layouts and the Game Day theme. Sai: optional paper sketches, keeps the WORKLOG, tests each deploy on a phone. |
 | 9:00–10:30 | **Port:** theme tokens first (the whole app gets the look), then Home → step flows → demand reveal → passes | Think-aloud test with 1–3 people, quotes into `docs/feedback.md`; fix what they hit; screenshot the plain build |
 | 10:30–11:15 | **Demo hardening, all three:** run §5.7 three times on a phone and a laptop, fix what breaks | Same |
 | 11:15–11:59 | **Submit the live link.** Screenshot the final screens into `docs/process/final/`. Buffer. | Same |

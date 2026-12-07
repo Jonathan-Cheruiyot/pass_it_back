@@ -97,3 +97,26 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **Decided:** Save **synchronously** inside each action, not in an effect, and keep the latest data in a ref. **Why:** a refresh right after a tap never loses it, and a double tap never reads stale data.
 - **AI:** Claude wrote the tests first and then the code. **Review Focus #2** (storage unavailable or corrupt) is covered.
 - **Evidence:** 40 tests passing; `oxlint` clean.
+
+### 2026-12-07 19:00 · Design: look chosen, layout adopted · Jon + Claude Code (Opus 5.5)
+- **Did:**
+  - Jon picked **Game Day**, and asked for its layout to follow slides 8–16 of his Grant Helper deck (Canva).
+  - Claude read the slides and built 3 new mockups on the design canvas: desktop Home, phone Home, phone reveal.
+  - Updated the plan (A6–A10), the design doc, and the Figma Make guidelines and prompts for **two layouts**: phone (stacked cards) and laptop (sidebar plus a card grid).
+- **Decided:**
+  - **Adopted the dashboard layout.** **Why:** the showcase demo runs on a laptop, and the team already shipped two layouts in Project 2.
+  - **Borrowed from Grant Helper:**
+    - the sidebar, with the active pill and count chips
+    - cards in different sizes and tints
+    - a greeting with a highlighted count ("Good evening. **23 kids** near you need gear.")
+    - a dark scoreboard card
+    - segmented progress bars
+    - the "Fits N of N" checklist, which became "Matched by size · 3 of 3 fit" on the reveal
+    - cut corners and faint diagonal stripes
+  - **Left out:** the color-gradient wash (Jon's no-gradients rule) and the chatbot. The sidebar instead holds a pitch card with a QR code to the live site.
+  - **The build uses the real Game Day colors and fonts from Task A6 on.** **Why:** the app looks right even if Make credits run out.
+  - **Accessibility:** `clip-path` hides focus outlines, so focus on cut-corner elements is drawn inside, as an Ink plus Volt ring.
+- **Also fixed:** the original A6 test clicked into screens that don't exist until A7. It now checks the link `href`s instead.
+- **Found:** every deploy so far passed its tests and build, then failed at `configure-pages`. GitHub Pages isn't turned on yet (Settings → Pages → Source: GitHub Actions).
+- **AI:** Claude read the Canva slides, built the mockups and rewrote the plan sections. Jon chose the look and approved adopting the layout.
+- **Evidence:** commit `805b7bf` (plan); mockup canvas (private to Jon), row "Game Day × your Grant Helper layout".

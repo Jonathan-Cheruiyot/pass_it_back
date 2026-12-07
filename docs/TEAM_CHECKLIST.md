@@ -17,7 +17,9 @@
 - [ ] Settings → Collaborators → **Add Evan and Sai** (they accept the email invite)
 
 **Together:**
-- [ ] Pick the look in `design/figma-make/style-directions.md`: **A** Game Day · **B** Neighborhood · **C** Clean Civic (Task B1)
+- [x] Pick the look. **Done: Game Day in the Grant Helper layout** (phone + laptop). It's in `design/figma-make/Guidelines.md`.
+
+If the live link shows a 404, Pages isn't on yet. Go to Settings → Pages → Source: **GitHub Actions**, then re-run the latest workflow in the **Actions** tab.
 
 **Evan (one-time setup on his laptop, about 10 min):**
 - [ ] Accept the GitHub collaborator invite (email, or github.com/notifications).
@@ -39,14 +41,15 @@
 - [ ] A3: matching rules
 - [ ] A4: demo-script test
 - [ ] A5: saving + store
-- [ ] A6: app shell + Home
+- [ ] **Before A6: run `git pull`.** Tasks A6–A10 changed (two layouts, the Game Day theme). Tell Claude to re-read those tasks in the plan.
+- [ ] A6: app shell (phone + laptop) + Home dashboard
 - [ ] A7: ask flow + pickup pass
 - [ ] A8: give flow + demand reveal + drop-off pass
 - [ ] A9: My activity + Hub desk. Post **"screens done"** and save the plain-build screenshots.
 - [ ] Sai, alongside: optional paper sketches (Task B1), test each deploy on a phone, keep the WORKLOG honest.
 
 **Jon (Figma Make):**
-- [ ] B2: paste the Guidelines, run Prompt 1, screenshot the first draft
+- [ ] B2: paste the Guidelines, attach the 3 remix mockup screenshots, run Prompt 1, screenshot the first draft
 - [ ] B3: run Prompts 2–6, then 8, in order (watch your credits)
 - [ ] B4: Push to GitHub (`pass-it-back-make`) and screenshot every screen
 
