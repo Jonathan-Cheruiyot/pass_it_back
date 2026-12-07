@@ -1,8 +1,11 @@
 # Pass It Back: Design
 
 **Date:** 2026-12-07 (Monday of finals week)
-**Team:** Jon Cheruiyot and Evan
-**Class:** Project 3, "UI for Good"
+**Team:**
+- Jonathan Cheruiyot: design in Figma Make, then porting the design into the code
+- Evan Soreefan and Sai Porumamilla: the build, with Claude Code on Evan's laptop
+
+**Class:** Project 3, "UI for Good." Dr. Jillian Aurisano, University of Cincinnati.
 **Status:** Draft. Waiting for the team's approval.
 
 ---
@@ -13,7 +16,7 @@
 
 **The problem.** Sports gear is expensive. Kids ages 6–18 from low-income homes quit sports because of cost at **six times the rate** of kids from high-income homes (Aspen Institute Project Play and Utah State University, national parent survey, 2019). Meanwhile, outgrown cleats sit in closets. The gear already exists; it just isn't reaching the kids who need it.
 
-**Why us.** Jon and Evan ran **Food for Kicks**, a charity event. *(The details will come from Jon and go in the README.)*
+**Why us.** We've all played soccer since we were little. In Fall 2025 and Fall 2026 we volunteered as referees at **Food for Kicks**, a charity event, both times. Helping the community around us while doing something we love was a win-win. Pass It Back is another way to give back through the sport we love.
 
 **Why now.** This is Project 3 for the "UI for Good" class:
 
@@ -68,8 +71,8 @@
 
 | Constraint | Detail |
 |---|---|
-| Time | App done tonight (Mon Dec 7, 2026). Docs Tue, showcase Wed. |
-| Team | Two people: Jon and Evan. |
+| Time | The live link is due **11:59 PM tonight** (Mon Dec 7, 2026). **The site can keep changing until Wednesday's showcase.** Docs are due Tuesday. |
+| Team | Three people on two laptops. Jon designs in Figma Make and ports the design on his own laptop. Evan and Sai build with Claude Code on Evan's laptop. |
 | Hosting | Must be publicly served. The repo is currently **private and empty**. Free GitHub Pages only serves public repos, so **the repo will be made public.** |
 | Figma Make | Jon's account is student-verified (Education plan). AI credits are limited, so use **few, strong prompts**. Make can push code only **one way**, and only to **a repo Make creates itself**. It cannot push into `pass_it_back`. |
 | Machines | Jon is on Windows 11 with Node 24 and npm 11. Make's local-codebase beta is Mac-only and isn't used. |
@@ -161,7 +164,7 @@ There is no login. "My activity" shows everything created on *this device*. For 
 | `#/give` | `GiveGearFlow` | Donor steps: sport → item → size → condition → **demand reveal** → hub → review → submit | Core |
 | `#/donation/:id` | `DropoffPassScreen` | QR + drop-off code, hub info, status, and the family's thank-you once it arrives | Core |
 | `#/activity` | `ActivityScreen` | "Gear I asked for" and "Gear I gave" cards with status and the next action ("It fits!", see thank-you) | Core |
-| `#/hub` | `HubDeskScreen` | Hub staff view for a chosen hub. "Expected drop-offs" each have a **Check in** button. "Ready for pickup" items are listed. | Core |
+| `#/hub` | `HubDeskScreen` | Hub staff view for a chosen hub. "Expected drop-offs" each have a **Check in** button. "Ready for pickup" items are listed. A small **code lookup** field accepts a drop-off code and shows a clear "No drop-off with that code at this hub" message. *(The code lookup is Claude's call.)* | Core |
 | `#/about` | `AboutScreen` | Why it matters (the stat, with its source), how it works, what's real and what's demo-only, the team | Nice-to-have |
 
 **Global UI:**
@@ -282,8 +285,9 @@ The status labels users see:
    - Otherwise the donation is available inventory.
 6. **Family confirms "It fits!"** and picks a preset thank-you message.
    - The request → `fits` and the donation → `picked-up` with `thankYou` set.
-   - The donor's card and drop-off pass show: "Maya's family says: 'Ready for Saturday's game! ⚽'"
+   - The donor's card and drop-off pass show: "Maya's family says: 'Ready for Saturday's game!'"
    - Thank-yous are presets, not free text, so nothing needs moderating.
+   - The presets are "It fits! Thank you!", "Ready for Saturday's game!" and "Can't stop wearing them". Each gets a lucide icon, not an emoji.
 
 **Home counts:**
 - **Kids waiting** = requests in `waiting` or `matched`.
@@ -337,6 +341,15 @@ A Vitest test runs this same script against the store and asserts every number a
 **Safety:**
 - The give flow notes what we can't pass on: broken gear, helmets, mouthguards.
 
+**No machine-generated look** *(Claude's call: these rules come from the `CLAUDE.md` of Jon's Project 1)*:
+- No emoji anywhere in the UI. Icons are lucide line icons.
+- No gradient backgrounds.
+- No drop-shadowed cards floating on a gray page. Use hairline borders or a change in tone.
+- Inter, Roboto, Arial and system-ui are never the display face. Inter is fine for body text.
+- No made-up statistics. Real numbers come from cited sources; the sample counts are labeled as demo data.
+- Components are named for what they are, never generic names like `Card` or `Widget`.
+- Each screen component starts with a short comment explaining *why* it's designed that way, so whoever presents can defend each decision out loud.
+
 **Nielsen's 10 usability heuristics:** the docs will point to each of these.
 
 | Heuristic | Where it shows up |
@@ -368,6 +381,9 @@ A Vitest test runs this same script against the store and asserts every number a
 2. **Paste the blueprint into Make's `guidelines/Guidelines.md`.** It covers the screens, the shared names, the sample data, and the language and accessibility rules.
 3. **Generate with one master prompt** (all screens, mobile-first, the chosen direction).
 4. **Refine screen by screen,** grouping several changes into each prompt to save credits. Use Make's direct editing for small tweaks.
+   - **Prompt budget** *(Claude's call)*: 1 master prompt plus up to 6 refinement prompts, done in demo order: Home → step flows → demand reveal → passes → My activity and Hub desk → a final consistency and accessibility pass.
+   - Jon checks his remaining credits before starting.
+   - If credits run low, stop refining and export what exists. The port applies the chosen direction's colors and fonts to anything Make didn't refine.
 5. **Export:**
    - Make settings → GitHub → Create repository `pass-it-back-make` → Push.
    - Save a screenshot of each screen to `design/screens/` in this repo, for reference and for the docs.
@@ -378,7 +394,7 @@ A Vitest test runs this same script against the store and asserts every number a
 2. **Theme first:** port Make's `globals.css` tokens (colors, radius, fonts) into `src/styles/globals.css`.
 3. **Components:** keep this repo's shadcn components. Copy one of Make's versions only if Make changed it.
    - When copying Make code, strip version pins from imports (`pkg@1.2.3` → `pkg`) and install any missing packages.
-4. **Screens, one at a time:**
+4. **Screens, one at a time, in demo order** *(Claude's call)*: Home → step flows → demand reveal → passes → My activity → Hub desk → About. Porting the theme first gives the whole app the look in one low-risk step; each screen after that is a separate commit that keeps the app working and deployable.
    - Bring Make's markup and classes onto this repo's screen.
    - Data comes from the store hooks and navigation from the router.
    - Delete Make's hardcoded data and screen state.
@@ -392,19 +408,44 @@ A Vitest test runs this same script against the store and asserts every number a
 
 **README.md** (written with this plan): what Pass It Back is, the problem and its source, the Food for Kicks story, how it works, the live link, how to run it locally, the team, AI use, what's real versus demo-only.
 
-**docs/AI_USE.md** is a running log kept as we go. For each entry, record:
-- the tool: Claude Code (Opus for planning, Sonnet for code), Figma Make
-- what it was used for
-- what we decided or changed ourselves
+**Tracking the work as we go** *(Jon asked for this)*. Everything Tuesday's documentation needs gets recorded the moment it happens, so nothing has to be reconstructed later.
 
-**Tuesday's docs** follow the class's earlier format (format to be confirmed). They include:
-- why the problem matters
-- how the UI addresses it
-- a feature walkthrough with screenshots of every screen in a phone frame
-- the design principles applied (§5.8)
-- what's real and what's demo-only, plus future work
-- AI use
-- a **2-minute demo video:** a screen recording with voiceover, following §5.7
+`docs/WORKLOG.md` is a running log. Every task in the plan ends by adding an entry:
+- time and who did it
+- what was done
+- decisions made, with a one-line *why*
+- which AI tool was involved, and what the team decided or changed itself (this feeds the AI Use section)
+- screenshots captured, with their paths
+
+`docs/process/` holds before-and-after evidence for the "Sketches and Prototypes" section:
+- `sketches/`: optional 10-minute paper sketches of Home, one question step, the demand reveal and the pickup pass, drawn before Make
+- `make-first-draft/`: Make's output from the master prompt, before refinement
+- `plain-build/`: the working app before the port
+- `final/`: the finished screens, which double as Tuesday's walkthrough screenshots
+
+`docs/feedback.md` records the **think-aloud test** *(Claude's call)*:
+- one to three people try the demo cold while saying what they think out loud
+- capture their exact quotes
+- add a "feedback → what we changed" table
+
+This mirrors the "Feedback on the design plans" section of Project 2.
+
+`docs/documentation-format.md` is an outline of the Project 2 documentation format: its sections, its tables, how it captions screenshots, and its AI Use structure. The PDF itself stays out of the repo, because the repo will be public. *(Claude's call)*
+
+**Tuesday's documentation** follows the Project 2 format (`docs/documentation-format.md`, extracted from `UI-Project-2-Documentation.pdf`), adapted for Project 3:
+1. **Title page:** "User Interface Project 3: Pass It Back". Prepared for Dr. Jillian Aurisano. Prepared by Sai Porumamilla, Evan Soreefan and Jonathan Cheruiyot. The date and the University of Cincinnati block.
+2. Table of contents.
+3. **Project overview:** the problem, **why it matters** (cited stats), our Food for Kicks connection, the UN SDGs.
+4. **Research and methods:** background research on youth sports costs, plus how families get gear today and where that falls short. Real, cited sources only.
+5. **Design plans:** a table of Problem → Design goal → Where it lives. Also: what we deliberately left out (logins, a backend) and why.
+6. **Sketches and prototypes:** sketches or Make's first draft next to each final screen, "from sketch to final design", the Figma Make prototype, the think-aloud feedback, and a "how feedback maps to the final design" table.
+7. **Interface walkthroughs:** one per feature, each with a bold one-line summary, bullets and captioned phone screenshots. The features are Home, Ask for gear, Pickup pass, Give gear with the demand reveal, Drop-off pass, My activity with the thank-you, Hub desk, and About.
+8. **Implementation:** a stack table, the data and matching rules, a code-structure table.
+9. **AI use:** each tool and what it did, where it helped, where it fell short, and which design judgment stayed with us.
+10. **Future work** (§7).
+11. **Links:** the live prototype, source code, the Figma Make file, the demo video, and "try these" deep links.
+
+It also includes a **2-minute demo video:** a screen recording with voiceover, following §5.7.
 
 **Wednesday's showcase:**
 - a laptop running the live demo, plus a phone
@@ -412,22 +453,28 @@ A Vitest test runs this same script against the store and asserts every number a
 - the demo video on loop if there's a second screen
 - the line from §1
 
-### 5.12 Team split and tonight's timeline (proposed)
+### 5.12 Team split and tonight's timeline
 
-| Time (from start) | Jon | Evan |
+The live link is due at 11:59 PM, and the site can keep changing until Wednesday. **Tonight's goal** is a public link where the whole demo works, styled in the chosen Figma Make look, with as many screens fully ported as time allows. Anything not finished tonight is finished on Tuesday. *(Claude's call, following the "can keep updating" answer)*
+
+| Time | Jon (his laptop) | Evan + Sai (Evan's laptop) |
 |---|---|---|
-| 0:00–0:15 | Kickoff together: make the repo public, add Evan as a collaborator, both read this doc and the plan | Same |
-| 0:15–2:30 | **Design track:** pick a direction, paste in Guidelines, run the master prompt, refine each screen, push the Make repo | **Build track:** drive Claude Code (Sonnet) through scaffold → deploy → data and store (with tests) → screens |
-| 2:30–3:45 | **Port** the Make look into the repo (Jon + Claude Code) | Test on phones, run the accessibility checklist, add the seed copy, keep the AI-use log, draft the demo script |
-| 3:45–4:30 | Demo hardening together: run the script three times, fix what breaks | Same |
-| 4:30–5:00 | Submit the live link; capture screenshots for Tuesday | Same |
+| 6:15–6:30 | **Kickoff, all three:** make the repo public, add Evan and Sai as collaborators, skim the plan, pick the visual direction | Same |
+| 6:30–9:00 | **Design track:** Guidelines.md → master prompt → screenshot the first draft → refinement prompts in demo order → push the Make repo and screenshot every screen | **Build track:** Claude Code (Sonnet) runs the build tasks: scaffold → deploy (**live link by about 7:00**) → data and store with tests → all screens, plain styling. Sai: optional paper sketches, keeps the WORKLOG, tests each deploy on a phone. |
+| 9:00–10:30 | **Port:** theme tokens first (the whole app gets the look), then Home → step flows → demand reveal → passes | Think-aloud test with 1–3 people, quotes into `docs/feedback.md`; fix what they hit; screenshot the plain build |
+| 10:30–11:15 | **Demo hardening, all three:** run §5.7 three times on a phone and a laptop, fix what breaks | Same |
+| 11:15–11:59 | **Submit the live link.** Screenshot the final screens into `docs/process/final/`. Buffer. | Same |
+| Tuesday | Finish the port (My activity, Hub desk, About), polish, record the demo video | Documentation per §5.11, from WORKLOG and `docs/process/` |
+| Wednesday | Final rehearsal, poster with QR code, showcase | Same |
 
-*Open:* whether Evan has Claude Code on his machine. If he doesn't, Jon runs the build track in a second terminal while working in Make, and Evan takes content, testing, the AI-use log and screenshots.
+**Always-shippable rule** *(Claude's call)*: from the first deploy on, the live link is always something you could submit. Every change is a small commit that keeps the demo-script test passing. If the deadline hits mid-port, submit what's live.
 
 **Git rules for tonight:**
 - Pull before starting.
 - Make small commits and push often.
-- The build track owns the screen files until the "screens done" checkpoint. After that, the port owns them.
+- Before 9:00, only the build track edits `src/`.
+- From 9:00, Jon's port owns the screen files it is porting. The build track only touches tests, data, docs, and screens Jon hasn't started.
+- Say in chat which file you're taking.
 
 ---
 
@@ -448,13 +495,15 @@ A Vitest test runs this same script against the store and asserts every number a
 - **Reach:** Spanish and other languages; seasonal gear drives with leagues
 - **Policies:** fairness limits per kid per season; impact stats (items passed back, dollars saved for families)
 
-## 8. Open items (to confirm with Jon)
+## 8. Resolved questions
 
-- The Food for Kicks story for the README
-- Evan's setup (does he have Claude Code?) and the name he wants in the README
-- The class's documentation format from earlier projects
+- **Food for Kicks:** we refereed at the charity event in Fall 2025 and Fall 2026 (§1).
+- **Who builds:** Evan and Sai, on Evan's laptop with Claude Code (§5.12).
+- **Deadline:** 11:59 PM tonight, and the site can keep changing through Wednesday (§3).
+- **Documentation format:** Project 2's (§5.11).
 
 ## Sources
 
 - Aspen Institute Project Play: "Survey: Low-income kids are 6 times more likely to quit sports due to costs", https://projectplay.org/news/low-income-kids-are-6-times-more-likely-to-quit-sports-due-to-costs
+- Aspen Institute Project Play: "Project Play survey: Family spending on youth sports rises 46% over five years" (Feb 2025), https://projectplay.org/news/2025/2/24/project-play-survey-family-spending-on-youth-sports-rises-46-over-five-years
 - Figma Help Center: Push from Figma Make to GitHub, https://help.figma.com/hc/en-us/articles/35463818346647-Push-from-Figma-Make-to-GitHub
