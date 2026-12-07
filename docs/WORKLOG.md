@@ -53,3 +53,13 @@ Every task ends with an entry here. Tuesday's documentation is written from this
   - The reveal button says **"Pass it back →"**, which matches the name and works for every item.
 - **AI:** Claude confirmed the current library versions (Vite 8, React 19, React Router 8, Vitest 5, TypeScript 7), so the plan's setup commands match what npm installs today.
 - **Evidence:** commits on `main`.
+
+### 2026-12-07 18:25 · Planning: Evan's setup and look mockups · Jon + Claude Code (Opus 5.5)
+- **Did:**
+  - Dry-ran Task A1 in a scratch folder on Jon's laptop with today's packages (Vite 8.4.1, TypeScript 7.0.2, Vitest 5.1.2, React Router 8.5.3). The scaffold, the failing-then-passing test and the production build all work. Router, QR code, icons and `crypto` also work in the test environment.
+  - Switched the plan to **Native** execution: Evan's Claude Code runs Part A in order. Added **Task A11**, one whole-build review on Opus around 9:00.
+  - Added Evan's one-time setup steps and his paste-in prompt to `docs/TEAM_CHECKLIST.md`.
+  - Mocked up the three visual directions (Game Day, Neighborhood, Clean Civic) as phone screens: Home and the demand reveal, with the same content in each so only the look differs. They're on a private Claude design canvas.
+- **Decided:** Jon chose Native execution (Claude recommended it for speed tonight) and wants to see the three looks before writing the Figma Make prompt. He'll send his overall idea for layout and design next.
+- **AI:** Claude ran the setup commands, built the mockups, and checked their layout for overflow (fixed a "Step 5 of 7" label that could wrap). Jon picks the direction.
+- **Evidence:** commit `7ab216b`; mockup canvas https://claude.ai/artifact/45bDg1NHuGd1U4CKimwJcD (private to Jon).
