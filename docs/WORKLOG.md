@@ -85,3 +85,9 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **Decided:** A hub check-in compares codes after normalizing **both** sides, and only looks at the selected hub's drop-offs. **Why:** a person typing "dr4y" or a code from another hub gets a clear answer instead of checking in the wrong gear.
 - **AI:** Claude wrote the tests from the plan's list, then the rules from spec §5.5. Every function returns new objects; one test checks that the input isn't mutated.
 - **Evidence:** `src/store/logic.test.ts`.
+
+### 2026-12-07 18:28 · A4: Demo-script test · Evan + Claude Code (Opus 5.5)
+- **Did:** `src/test/demoState.ts` (Maya, the DR4Y drop-off, 4Y cleats fixtures) and `src/store/demoScript.test.ts`, which replays the 2-minute demo against the rules: 23 → 24 kids waiting, "4 kids near you", Eastside first with "1 kid waiting here", matched → ready → fits, and the thank-you.
+- **Decided:** This test's numbers come from the spec and must never be edited to make it pass. **Why:** it's the safety net for Jon's port.
+- **AI:** Claude wrote it. It passed on the first run, which confirms that A2's seed and A3's rules agree with the spec.
+- **Evidence:** 30 tests passing.
