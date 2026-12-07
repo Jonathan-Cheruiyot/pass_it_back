@@ -44,12 +44,25 @@ A one-page version for humans is in `docs/TEAM_CHECKLIST.md`.
 ### Names
 - **Routes (hash routing), exactly:** `/`, `/need`, `/request/:id`, `/give`, `/donation/:id`, `/activity`, `/hub`, `/about`. Anything else redirects to `/`.
 - **Screens** in `src/screens/`, exactly: `HomeScreen`, `NeedGearFlow`, `PickupPassScreen`, `GiveGearFlow`, `DropoffPassScreen`, `ActivityScreen`, `HubDeskScreen`, `AboutScreen`.
-- **Shared components** in `src/components/pib/`, exactly: `AppHeader`, `AppFooter`, `StatTile`, `BigChoiceButton`, `StepHeader`, `OptionTile`, `SizeChip`, `HubCard`, `StatusChip`, `StatusTimeline`, `CodePass`, `ActivityCard`, `DemandReveal`. These match `design/figma-make/Guidelines.md`, so Make's files map one-to-one.
+- **Shared components** in `src/components/pib/`, exactly: `AppHeader`, `AppFooter`, `SideNav`, `StatTile`, `BigChoiceButton`, `StepHeader`, `SegmentedBar`, `OptionTile`, `SizeChip`, `HubCard`, `StatusChip`, `StatusTimeline`, `CodePass`, `ActivityCard`, `DemandReveal`, `MatchChecklist`. These match `design/figma-make/Guidelines.md`, so Make's files map one-to-one.
 
-### Layout
-- Mobile-first at 390 px.
-- At 600 px and wider, the app is a centered column, `max-width: 440px`, with the page background around it.
-- It must work at 320 px wide.
+### Layout: two layouts, one app (the chosen look: Game Day in the layout of Jon's Grant Helper project)
+- **Phone (below 900 px):**
+  - `AppHeader` on top (wordmark + "My activity")
+  - one column of content
+  - `AppFooter` at the bottom ("For hubs" · "About" · "Reset demo")
+  - designed at 390 px; must work at 320 px
+- **Laptop (900 px and up):**
+  - `SideNav` on the left: wordmark; links Home, Ask for gear, Give gear (a count chip of kids waiting), My activity, For hubs, About; a pitch card with a QR code to the live site; "Reset demo"
+  - Home is a grid of cards
+  - step flows and passes sit in a centered column `max-width: 560px`
+  - My activity and Hub desk show their two sections side by side
+- **Switching:** `useIsDesktop()` (`matchMedia('(min-width: 900px)')`) picks the layout in React. jsdom's stub returns false, so tests see the phone layout.
+- **Shape:**
+  - cards, buttons and chips have cut ("chamfered") corners via the classes `chamfer-sm` (8 px), `chamfer-md` (14 px) and `chamfer-lg` (16 px) in `globals.css`
+  - `clip-path` clips outlines, so a focused chamfered element shows `box-shadow: inset 0 0 0 3px var(--ring), inset 0 0 0 5px var(--accent)` instead
+- **Background:** chalk with faint diagonal hairline stripes (a mowed-field look). This is the only background texture.
+- **Progress:** segmented bars (`SegmentedBar`) for steps and for how many kids need a size.
 
 ### Copy and visual rules
 - **Language (§5.8):**
@@ -57,7 +70,7 @@ A one-page version for humans is in `docs/TEAM_CHECKLIST.md`.
   - Never in the UI: **needy, poor, charity, low-income, apply, qualify, proof**.
   - The one exception is the cited Aspen statistic on `/about`, quoted as research.
 - **No emoji** anywhere in the UI. Icons are `lucide-react`.
-- **No gradient backgrounds.**
+- **No color-gradient washes.** The faint stripe pattern above is the only exception.
 - **No drop-shadowed cards on a gray page.** Use hairline borders or a change in tone.
 - **Inter / Roboto / Arial / system-ui are never the display face.**
 - **Every screen file starts with a `/* Why: … */` comment** of 2–4 lines giving the design reason, so the presenter can defend it out loud.
@@ -123,11 +136,12 @@ tsconfig.app.json                   + paths { "@/*": ["./src/*"] }              
 .github/workflows/deploy.yml        test → build → GitHub Pages                         (A1)
 src/main.tsx                        mounts <App/>                                       (A1)
 src/App.tsx                         StoreProvider + HashRouter + layout + routes        (A1, A6)
-src/styles/globals.css              tailwind import + shadcn-named tokens               (A1, C1)
+src/styles/globals.css              tailwind import + Game Day tokens, chamfers, stripes (A1, A6, C1)
 src/lib/utils.ts                    cn()                                                (A1)
 src/lib/codes.ts                    pickup/drop-off codes and ids                       (A2)
 src/lib/labels.ts                   status labels + icons + tones                       (A6)
-src/lib/site.ts                     LIVE_URL                                            (A10)
+src/lib/site.ts                     LIVE_URL                                            (A6)
+src/lib/useIsDesktop.ts             phone vs laptop layout switch (900 px)              (A6)
 src/data/types.ts                   the shared contract (spec §5.4)                     (A2)
 src/data/catalog.ts                 sports, items, sizes                                (A2)
 src/data/hubs.ts                    the four fictional hubs                             (A2)
@@ -135,7 +149,7 @@ src/data/seed.ts                    demo data with the pinned numbers (§5.6)   
 src/store/logic.ts                  pure matching/status rules (§5.5)                   (A3)
 src/store/storage.ts                load/save with fallbacks                            (A5)
 src/store/StoreProvider.tsx         context + usePassItBack()                           (A5)
-src/components/pib/*.tsx           the 13 shared components                            (A6–A9)
+src/components/pib/*.tsx           the 16 shared components                            (A6–A9)
 src/screens/*.tsx                   the 8 screens                                       (A6–A10)
 src/test/setup.ts                   cleanup, localStorage reset, matchMedia stub        (A1)
 src/test/demoState.ts               seed + Maya (+ pledge) fixtures                     (A4)
@@ -691,23 +705,35 @@ Run: `npm test` → all pass.
 
 ---
 
-### Task A6: App shell, routes and Home
+### Task A6: App shell (phone + laptop layouts), routes and the Home dashboard
+
+The team picked the look: **Game Day, in the layout of Jon's Grant Helper project**. Mockups are on Jon's design canvas (ask him to share it); the rules are in `design/figma-make/Guidelines.md` → "Visual direction". This task sets the **real** colors, fonts and shapes now, so the app looks right even before the Figma Make port.
 
 **Files:**
 - Create:
-  - `src/lib/labels.ts`
-  - `src/components/pib/AppHeader.tsx`, `AppFooter.tsx`, `StatTile.tsx`, `BigChoiceButton.tsx`, `StatusChip.tsx`
+  - `src/lib/labels.ts`, `src/lib/site.ts`, `src/lib/useIsDesktop.ts`
+  - `src/components/pib/AppHeader.tsx`, `AppFooter.tsx`, `SideNav.tsx`, `StatTile.tsx`, `BigChoiceButton.tsx`, `StatusChip.tsx`, `SegmentedBar.tsx`
   - `src/screens/HomeScreen.tsx`
   - `src/test/renderAt.tsx`, `src/test/DataProbe.tsx`
-- Modify: `src/App.tsx`
-- Test: `src/screens/HomeScreen.test.tsx`, `src/test/copy.test.tsx`; update `src/App.test.tsx`
+- Modify: `src/App.tsx`, `src/styles/globals.css`, `index.html` (fonts), `src/store/logic.ts` (add `mostNeeded`)
+- Test: `src/screens/HomeScreen.test.tsx`, `src/test/copy.test.tsx`, `src/store/logic.test.ts` (add `mostNeeded` cases); update `src/App.test.tsx`
 
 **Interfaces:**
-- Consumes: `usePassItBack`, `StoreProvider`, `SEED`.
+- Consumes: `usePassItBack`, `StoreProvider`, `SEED`, `HUBS`, `itemById`, `seedWithMaya()`.
 - Produces:
-  - `export function AppRoutes(): JSX.Element` (all routes inside a layout with the header, a centered `<main>` and the footer; unknown paths `<Navigate to="/" replace />`)
-  - `export default function App()` (`StoreProvider` > `HashRouter` > `AppRoutes`)
-  - from `labels.ts`:
+  - `export function AppRoutes(): JSX.Element`: all routes inside the layout. Unknown paths go to `<Navigate to="/" replace />`.
+  - `export default function App()`: `StoreProvider` > `HashRouter` > `AppRoutes`.
+  - `useIsDesktop(): boolean`, using `matchMedia('(min-width: 900px)')` through `useSyncExternalStore`.
+    - When true, the layout is `SideNav` beside `<main>`.
+    - When false, it's `AppHeader`, then `<main>`, then `AppFooter`.
+  - `LIVE_URL = 'https://jonathan-cheruiyot.github.io/pass_it_back/'` in `site.ts`.
+  - `mostNeeded(d: AppData, limit: number): { itemId: string; size: string; count: number }[]` in `logic.ts`.
+    - Groups `waiting` requests by `itemId` + `size`.
+    - Most kids first; ties go to the group with the oldest request.
+  - `SegmentedBar({ total, filled, label }: { total: number; filled: number; label?: string })`.
+    - Draws `total` equal segments, the first `filled` in `--primary` and the rest a faint tint.
+    - With `label` it's `role="img"` + `aria-label`; without, `aria-hidden`.
+  - From `labels.ts`:
 
 ```ts
 export type Tone = 'waiting' | 'progress' | 'done'
@@ -729,43 +755,126 @@ export function donationStatusInfo(s: DonationStatus): StatusInfo
 | donation `picked-up` | Passed back! | `HeartHandshake` | done |
 
 **Components:**
-- `StatusChip({ label, icon, tone }: StatusInfo)`: renders the icon (`aria-hidden`) plus the label text.
+- `StatusChip({ label, icon, tone }: StatusInfo)`: the icon (`aria-hidden`) plus the label text.
 - `StatTile({ value, label }: { value: number; label: string })`.
-- `BigChoiceButton({ to, label, helper, icon })`: a `<Link>` styled as a big button.
+- `BigChoiceButton({ to, label, helper, icon, variant })`: a `<Link>` with the class `chamfer-sm`. `variant` is `'primary'` (Pitch Green) or `'accent'` (Volt).
 - **Test harness:**
   - `renderAt(path: string, data?: AppData)` renders `StoreProvider initialData` > `MemoryRouter initialEntries=[path]` > `AppRoutes` + `DataProbe`.
   - `DataProbe` renders `<output data-testid="probe">` containing `JSON.stringify({ requests, donations, kidsWaiting, itemsReady })` (the first two are lengths).
 
+**Theme** (exact values, from `design/figma-make/style-directions.md` A, contrast-checked):
+
+**`index.html`:** the Google Fonts `<link>` for Barlow Condensed 600/700/800 + Inter 400/500/600/700.
+
+**`globals.css` tokens on `:root`:**
+
+| Token | Value |
+|---|---|
+| `--background` | `#F3F3EC` |
+| `--foreground` | `#111827` |
+| `--card` | `#FFFFFF` |
+| `--primary` | `#0B5D3B` |
+| `--primary-foreground` | `#FFFFFF` |
+| `--primary-deep` | `#063D27` |
+| `--accent` | `#D4F53C` |
+| `--accent-foreground` | `#111827` |
+| `--muted` | `#EDEDE4` |
+| `--muted-foreground` | `#4B5563` |
+| `--border` | `#DCDCD2` |
+| `--ring` | `#111827` |
+| `--tint-volt` | `#EDF5C8` |
+| `--tint-turf` | `#DDEEE3` |
+| `--success` | `#166534` |
+| `--success-bg` | `#DCFCE7` |
+| `--warning` | `#92400E` |
+| `--warning-bg` | `#FEF3C7` |
+| `--radius` | `0.75rem` |
+| `--font-display` | `'Barlow Condensed', sans-serif` |
+| `--font-body` | `'Inter', sans-serif` |
+
+**Mapping:** each token in `@theme inline` (`--color-<name>`, `--font-display`, `--font-sans: var(--font-body)`).
+
+**`body`:**
+- `background-color: var(--background)`
+- `background-image: repeating-linear-gradient(-58deg, rgba(11,93,59,0.07) 0 1px, transparent 1px 22px)`
+- `font-family: var(--font-body)`
+
+**Chamfer utilities:**
+- `.chamfer-sm`, `.chamfer-md` and `.chamfer-lg` set `clip-path: polygon(C 0, calc(100% - C) 0, 100% C, 100% calc(100% - C), calc(100% - C) 100%, C 100%, 0 calc(100% - C), 0 C)`, where C is 8px, 14px or 16px.
+- `.chamfer-*:focus-visible` gets `outline: none; box-shadow: inset 0 0 0 3px var(--ring), inset 0 0 0 5px var(--accent)`.
+- Every other focusable element gets `outline: 3px solid var(--ring); outline-offset: 2px`.
+
+**Rule:** Volt (`--accent`) is a fill, or text on Pitch Green only. Never Volt text on a light background.
+
+**Home (`HomeScreen`), top to bottom.** The phone stacks these cards. The laptop lays them out as a grid (flex-wrap):
+- **First row:** the greeting card (`flex: 2 1 520px`) and the scoreboard (`1 1 300px`).
+- **Second row:** most needed (`5 1 320px`), hubs (`4 1 280px`) and how it works (`3 1 240px`).
+
+The cards:
+1. **Greeting** (`--card`, `chamfer-lg`, with a faint concentric-circle decoration in one corner):
+   - **Heading:** `<h1>` "{Good morning | Good afternoon | Good evening}. **{kidsWaiting} kids** near you need gear." The count sits on a Volt highlight. It's morning before 12:00 and afternoon before 18:00.
+   - **Line:** "Outgrown gear, matched by size and picked up at a hub nearby. No forms, no paperwork."
+   - **Buttons:** `BigChoiceButton`s "I need gear" (primary, `/need`) and "I have gear to give" (accent, `/give`).
+2. **"Right now"** (`<section aria-labelledby>`, `--primary` background, `chamfer-lg`):
+   - `StatTile`s {kidsWaiting} "Kids waiting" and {itemsReady} "Items ready", in big display numerals in Volt.
+   - "Sample data · resets anytime"
+   - "4 hubs, all within 3 miles"
+3. **"Most needed right now"** (`--tint-volt`):
+   - one row per `mostNeeded(data, 3)` result: the item name, a size chip, "{n} kid(s)", and `SegmentedBar total={5} filled={Math.min(n, 5)}`
+   - the link "Give one →" to `/give`
+4. **"Hubs near you"** (`--tint-turf`): `HUBS` by distance, each with its name, "{kind} · {hours}" and "{distance} mi". The nearest gets a "Closest" chip.
+5. **"How it works"** (`--card`): 01 Ask "Pick a sport and a size." · 02 Give "See who needs your size." · 03 Pick up "Show your code at the hub."
+
+**Phone frame:**
+- `AppHeader`: wordmark link "Pass It Back", plus "My activity" (a dot and visually hidden "(updates)" when `attention` is true).
+- `AppFooter`: "For hubs" (`/hub`), "About" (`/about`), and a `<button>` "Reset demo". There's no confirm dialog; afterwards a polite live region says "Demo reset".
+
+**Laptop frame:** `SideNav` is `<nav aria-label="Main">`, containing:
+- the wordmark
+- `NavLink`s Home, Ask for gear, Give gear, My activity, For hubs, About
+  - the active one has `aria-current="page"` and a Pitch Green `chamfer-sm` pill
+  - "Give gear" has a Volt chip showing {kidsWaiting}, with `aria-label` "{n} kids waiting"
+  - "My activity" has the attention dot
+- a Pitch Green card with "Every season, good cleats sit in closets while kids sit out.", `QRCodeSVG` of `LIVE_URL` (with `title` "QR code to the live site") and "Scan to try it on your phone"
+- the "Reset demo" button
+
 - [ ] **Step 1: Write the failing tests.**
-- `HomeScreen.test.tsx`:
-  - `renderAt('/')` shows the heading "Pass It Back", the stat text "23" with "kids waiting" and "41" with "items ready", and the links "I need gear" and "I have gear to give".
-  - Clicking "I need gear" shows the heading "What sport?".
-  - **Reset:** `renderAt('/', seedWithMaya())` shows 24 waiting. Clicking the button "Reset demo" shows 23 and a probe with `requests: 23`.
+- **`logic.test.ts`:**
+  - `mostNeeded(SEED, 3)[0]` equals `{ itemId: 'soccer-cleats', size: '4Y', count: 3 }`.
+  - `mostNeeded(seedWithMaya(), 1)[0].count` is 4.
+  - Matched, ready and fits requests aren't counted.
+- **`HomeScreen.test.tsx`:**
+  - **Home:** `renderAt('/')`:
+    - the `h1` contains "23 kids" and "near you need gear."
+    - the region "Right now" shows "23", "Kids waiting", "41" and "Items ready"
+    - the region "Most needed right now" has "Soccer cleats", "4Y" and "3 kids" in its first row
+    - the links "I need gear" and "I have gear to give" point to `/need` and `/give`: check `href`. Don't click them, because those screens arrive in A7 and A8.
+  - **Reset:** `renderAt('/', seedWithMaya())` → the `h1` contains "24 kids". Clicking "Reset demo" → "23 kids" and a probe with `requests: 23`.
   - **Unknown route:** `renderAt('/nope')` shows Home.
-- `copy.test.tsx`: for each path in `COPY_PATHS` (starts as `['/']`; later tasks append to it), the rendered `document.body.textContent`:
+  - **Laptop layout:** stub `window.matchMedia` to match, and restore it afterwards. `renderAt('/')` then shows:
+    - the navigation "Main" with the link "Home" (`aria-current="page"`)
+    - "Give gear" with an element labeled "23 kids waiting"
+    - the QR titled "QR code to the live site"
+    - the button "Reset demo"
+- **`copy.test.tsx`:** for each path in `COPY_PATHS` (starts as `['/']`; later tasks append to it), the rendered `document.body.textContent`:
   - doesn't match `/\b(needy|poor|charity|low-income|apply|qualify|proof)\b/i`
   - doesn't match `/\p{Emoji_Presentation}|️/u`
-- `App.test.tsx`: renders `<App/>` and finds the heading "Pass It Back".
+- **`App.test.tsx`:** render `<App/>` and find the link "Pass It Back" (the wordmark). The `h1` is now the greeting.
 
 - [ ] **Step 2: Run them and watch them fail.**
 
-Run: `npm test` → FAIL (`AppRoutes` / `HomeScreen` missing).
+Run: `npm test` → FAIL (`mostNeeded` / `AppRoutes` / `HomeScreen` are missing).
 
-- [ ] **Step 3: Implement the shell and Home** to the content in spec §5.3.
-- **Header:** the wordmark links to `/`. The "My activity" link shows a visible dot plus visually hidden text "(updates)" when `attention` is true.
-- **Footer:** "For hubs" (`/hub`), "About" (`/about`), and a `<button>` "Reset demo" (no confirm dialog; after it, a polite live region says "Demo reset").
-- **Home:**
-  - tagline "Outgrown gear → a kid who needs it."
-  - the two `StatTile`s
-  - the two `BigChoiceButton`s (to `/need`, `/give`)
-  - "How it works": Ask · Give · Pick up at a hub
-- Plain, tidy styling with the tokens. The Make look comes in Part C.
+- [ ] **Step 3: Implement the theme, `mostNeeded`, the components, both layout frames and Home** as specified above.
 
 - [ ] **Step 4: Run the tests and see them pass.**
 
-Run: `npm test` → all pass. Then `npm run dev`: Home looks right at 390 px and 320 px, and is centered at desktop width.
+Run: `npm test` → all pass. Then in `npm run dev`, check that:
+- Home matches the mockups at 390 px and at 1440 px
+- nothing overflows at 320 px
+- focus is visible on every link and button (Tab through)
 
-- [ ] **Step 5: WORKLOG entry. Commit `feat: app shell, routes, Home` and push.** Check the live link.
+- [ ] **Step 5: WORKLOG entry. Commit `feat: app shell (phone + laptop), Game Day theme, Home dashboard` and push.** Check the live link.
 
 ---
 
@@ -779,14 +888,14 @@ Run: `npm test` → all pass. Then `npm run dev`: Home looks right at 390 px and
 - Test: `src/screens/NeedGearFlow.test.tsx`
 
 **Interfaces:**
-- Consumes: `usePassItBack().askForGear`, `SPORTS`, `itemsForSport`, `itemById`, `HUBS`, `hubById`, `normalizeNickname`, `requestStatusInfo`.
+- Consumes: `usePassItBack().askForGear`, `SPORTS`, `itemsForSport`, `itemById`, `HUBS`, `hubById`, `normalizeNickname`, `requestStatusInfo`, `SegmentedBar`.
 - Produces (props):
-  - `StepHeader({ title, step, total, onBack })`
+  - `StepHeader({ title, step, total, onBack })`: a `chamfer-sm` back button (`aria-label` "Back"), the title, the text "Step {step} of {total}", and `SegmentedBar total={total} filled={step}` (`aria-hidden`, since the text already says it)
   - `OptionTile({ label, description?, icon?, selected?, onSelect })`: a `<button type="button" aria-pressed>`
   - `SizeChip({ size, selected?, waiting?, onSelect })`: a button. When `waiting > 0`, it shows the badge "N waiting", with `aria-label` "4Y, 4 kids waiting".
   - `HubCard({ hub, badges?, selected?, onSelect })`: a button showing name, kind, distance ("0.8 mi") and hours.
   - `StatusTimeline({ steps: string[]; current: number })`
-  - `CodePass({ label: 'Pickup code' | 'Drop-off code'; code: string; qrValue: string })`: a `QRCodeSVG` (with `title` `` `${label} ${code}` ``), plus the label and the code printed in large monospace below it.
+  - `CodePass({ label: 'Pickup code' | 'Drop-off code'; code: string; qrValue: string })`: a white `chamfer-lg` ticket holding a `QRCodeSVG` (with `title` `` `${label} ${code}` ``), plus the label and the code printed in large monospace below it.
 
 - [ ] **Step 1: Write the failing tests.**
 - **Happy path:** on `renderAt('/need')`:
@@ -798,6 +907,7 @@ Run: `npm test` → all pass. Then `npm run dev`: Home looks right at 390 px and
   6. Review shows Soccer, Cleats, 4Y, Maya, Eastside Rec Center → click "Ask for cleats"
 
   Then the page shows the heading "You're on the list, Maya!", the text "Waiting for a match", "Pickup code", and "410 Elm St".
+- **Progress:** the first step shows "Step 1 of 6".
 - **Back:** on step 3, clicking the back button shows "What do they need?".
 - **Blank nickname:** after typing `'   '`, the "Next" button is disabled.
 - **Double tap:** clicking "Ask for cleats" twice quickly leaves the probe at `requests: 24` (one created).
@@ -811,6 +921,7 @@ Run: `npm test -- src/screens/NeedGearFlow.test.tsx` → FAIL.
 
 - [ ] **Step 3: Implement the components and `NeedGearFlow`.**
 - Steps: sport → item → size → nickname → hub → review.
+- On the laptop layout, the flow sits in a centered column (`max-width: 560px`). Option tiles, size chips and hub cards use `chamfer-sm` / `chamfer-md`.
 - Single-choice steps advance about 150 ms after a tap (immediately under `prefers-reduced-motion`).
 - **Nickname step:**
   - the label "Kid's nickname"
@@ -842,13 +953,15 @@ Run: `npm test` → all pass. Click through at 390 px.
 ### Task A8: Give gear (GiveGearFlow + DemandReveal + DropoffPassScreen)
 
 **Files:**
-- Create: `src/components/pib/DemandReveal.tsx`, `src/screens/GiveGearFlow.tsx`, `src/screens/DropoffPassScreen.tsx`
+- Create: `src/components/pib/DemandReveal.tsx`, `src/components/pib/MatchChecklist.tsx`, `src/screens/GiveGearFlow.tsx`, `src/screens/DropoffPassScreen.tsx`
 - Modify: `src/App.tsx`, `src/test/copy.test.tsx` (`COPY_PATHS` += `'/give'`)
 - Test: `src/screens/GiveGearFlow.test.tsx`
 
 **Interfaces:**
 - Consumes: Task A7's components, `demandFor`, `hubsForDonation`, `usePassItBack().giveGear`, `donationStatusInfo`, `seedWithMaya()`.
-- Produces: `DemandReveal({ count, size, itemName, initials, closest?, onContinue })`, where `closest` is `{ hubName: string; distanceMi: number }`.
+- Produces:
+  - `DemandReveal({ count, size, itemName, initials, closest?, onContinue })`, where `closest` is `{ hubName: string; distanceMi: number }`.
+  - `MatchChecklist({ items }: { items: string[] })`: the heading "Matched by size", the text "{n} of {n} fit", `SegmentedBar total={n} filled={n}`, and a list. Each item has a check icon (`aria-hidden`) and starts with **Fits:**. This is the Grant Helper "Fits 8 of 8 checks" pattern.
 
 - [ ] **Step 1: Write the failing tests.**
 - **Happy path:** on `renderAt('/give', seedWithMaya())`:
@@ -857,7 +970,7 @@ Run: `npm test` → all pass. Click through at 390 px.
   3. "What size?": the "4Y" chip has `aria-label` "4Y, 4 kids waiting"; click it
   4. "What condition?" → "Good"
 
-  The reveal has the accessible text "4 kids near you need size 4Y cleats" and "Closest: Eastside Rec Center · 0.8 mi". Then:
+  The reveal has the accessible text "4 kids near you need size 4Y cleats", "Matched by size", "3 of 3 fit", "Size 4Y" and "Near you. Closest is Eastside Rec Center, 0.8 mi". Then:
   5. click "Pass it back →"
   6. "Where will you drop it off?": the first card is "Eastside Rec Center" with "1 kid waiting here"; click it
   7. Review → "Get drop-off code"
@@ -879,10 +992,11 @@ Run: `npm test -- src/screens/GiveGearFlow.test.tsx` → FAIL.
 - **Review:** "Get drop-off code" works like A7: a one-shot submit, then `navigate('/donation/' + id, { replace: true })`.
 
 - [ ] **Step 4: Implement `DemandReveal`.**
+- **Layout:** a Pitch Green `chamfer-lg` hero card holds the big Volt number, "Kids near you need", "Size {size} {item}" and the avatars. A `MatchChecklist` card follows below it, then the button at the bottom.
 - **The big number:** counts up from 0 over about 600 ms. It's `aria-hidden`, and the visible number skips the animation under reduced motion.
 - **The full sentence** sits in the DOM as text: "{n} kids near you need size {size} {item lowercased}", or "1 kid near you needs …" when there's one.
-- **Avatars:** up to 4 circles with initials, `aria-hidden`.
-- **"Closest: {hub} · {distance} mi"** uses the nearest hub among the waiting requests.
+- **Avatars:** up to 4 chamfered Volt squares with initials (like jersey patches), `aria-hidden`.
+- **`MatchChecklist` items:** "{Item name}" (e.g. "Soccer cleats"), "Size {size}", and "Near you. Closest is {hub}, {distance} mi", where the hub is the nearest one among the waiting requests. Leave the checklist out when nobody is waiting.
 - **The button** reads "Pass it back →", or "Choose a hub →" when nobody is waiting.
 
 - [ ] **Step 5: Implement `DropoffPassScreen`.**
@@ -935,7 +1049,7 @@ Run: `npm test` → all pass. Click through at 390 px. The reveal should feel li
 Run: `npm test -- src/screens/ActivityAndHub.test.tsx` → FAIL.
 
 - [ ] **Step 3: Implement `ActivityScreen`.**
-- Two sections, "Gear I asked for" and "Gear I gave", listing only `mine` records, newest first.
+- Two sections, "Gear I asked for" and "Gear I gave", listing only `mine` records, newest first. On the laptop layout they sit side by side.
 - **Actions per status:**
   - a request has "Show pickup code" (links to its pass), plus "It fits!" when it's `ready`
   - a donation has "Show drop-off code", plus the thank-you once it's `picked-up` with `thankYou`
@@ -943,7 +1057,7 @@ Run: `npm test -- src/screens/ActivityAndHub.test.tsx` → FAIL.
 - **Confetti** on success is optional, and skipped under reduced motion.
 
 - [ ] **Step 4: Implement `HubDeskScreen`.**
-- A `<select>` labeled "Hub", defaulting to Eastside.
+- A `<select>` labeled "Hub", defaulting to Eastside. On the laptop layout, "Expected drop-offs" and "Ready for pickup" sit side by side.
 - **"Expected drop-offs":** the pledged donations at the hub, each with its item, size, code and a "Check in" button.
 - **"Ready for pickup":** requests `ready` at the hub, with item, size, nickname and code.
 - **A code form:** the input labeled "Drop-off code", plus a "Check in" submit button.
@@ -959,21 +1073,20 @@ Run: `npm test` → all pass. Then do §5.7 steps 1–8 in `npm run dev` at 390 
 
 - [ ] **Step 6: The "screens done" checkpoint.**
 - Push, then post "screens done" in the team chat. **From here on, Jon's port owns the screen files.**
-- On the live link, use Chrome DevTools' device toolbar (iPhone 12 Pro, 390×844) and "Capture screenshot" to take one screenshot per screen. Save them to `docs/process/plain-build/` as `01-home.png`, `02-need-sport.png`, … `10-hub-desk.png`.
+- On the live link, use Chrome DevTools' device toolbar (iPhone 12 Pro, 390×844) and "Capture screenshot" to take one screenshot per screen. Save them to `docs/process/plain-build/` as `01-home.png`, `02-need-sport.png`, … `10-hub-desk.png`. Also save `00-home-laptop.png` at 1440×900.
 
 - [ ] **Step 7: WORKLOG entry. Commit `feat: activity and hub desk; plain-build screenshots` and push.**
 
 ---
 
-### Task A10: About and the desktop side panel (nice-to-have)
+### Task A10: About (nice-to-have)
+
+The QR pitch card that used to be planned here now lives in `SideNav` (Task A6).
 
 **Files:**
-- Create: `src/screens/AboutScreen.tsx`, `src/lib/site.ts`
+- Create: `src/screens/AboutScreen.tsx`
 - Modify: `src/App.tsx`
 - Test: `src/screens/AboutScreen.test.tsx`
-
-**Interfaces:**
-- Produces: `LIVE_URL = 'https://jonathan-cheruiyot.github.io/pass_it_back/'`.
 
 - [ ] **Step 1: Write the failing test.**
 - `renderAt('/about')` shows the headings "Why this matters", "How it works", "What's real and what's demo" and "Who made this".
@@ -983,22 +1096,17 @@ Run: `npm test` → all pass. Then do §5.7 steps 1–8 in `npm run dev` at 390 
 
 Run: `npm test -- src/screens/AboutScreen.test.tsx` → FAIL.
 
-- [ ] **Step 3: Implement `AboutScreen`.**
+- [ ] **Step 3: Implement `AboutScreen`.** Use the same card style as Home.
 - **Why this matters:** the Aspen statistic, quoted with its source link: "Kids from low-income homes quit sports because of cost at six times the rate of kids from high-income homes." This is the one allowed use of "low-income", and `/about` isn't in `COPY_PATHS`.
 - **How it works:** three steps.
 - **What's real and what's demo:** sample data; no accounts or texts; saved in this browser; the Reset demo link.
 - **Who made this:** Jonathan Cheruiyot, Evan Soreefan, Sai Porumamilla.
 
-- [ ] **Step 4: Add the desktop side panel.**
-- Only at 1024 px and wider, beside the app column.
-- The line "Every season, good cleats sit in closets while kids sit out. Pass It Back moves them by size to a kid nearby."
-- A `QRCodeSVG` of `LIVE_URL` with the caption "Scan to try it on your phone".
-
-- [ ] **Step 5: Run all tests.**
+- [ ] **Step 4: Run all tests.**
 
 Run: `npm test` → all pass.
 
-- [ ] **Step 6: WORKLOG entry. Commit `feat: about page and desktop side panel` and push.**
+- [ ] **Step 5: WORKLOG entry. Commit `feat: about page` and push.**
 
 ---
 
@@ -1027,10 +1135,12 @@ All the material is in `design/figma-make/`. Credits are limited, so follow the 
 
 ### Task B1: Pick the look (at kickoff, 10 minutes, all three)
 
-- [ ] Read `design/figma-make/style-directions.md` and pick A (Game Day), B (Neighborhood) or C (Clean Civic), or a mix.
-- [ ] Paste the chosen block into the "Visual direction" section of `design/figma-make/Guidelines.md`.
-- [ ] Commit `design: choose visual direction`.
-- [ ] Add a WORKLOG line with the choice and *why*.
+**Done on Dec 7:** Jon chose **A · Game Day in the layout of his Grant Helper project** (slides 8–16 of his Canva deck), and Claude filled in "Visual direction" in `design/figma-make/Guidelines.md`.
+
+- [x] Read `design/figma-make/style-directions.md` and pick A (Game Day), B (Neighborhood) or C (Clean Civic), or a mix.
+- [x] Paste the chosen block into the "Visual direction" section of `design/figma-make/Guidelines.md`.
+- [x] Commit `design: choose visual direction`.
+- [x] Add a WORKLOG line with the choice and *why*.
 - [ ] *Optional, Sai, 10 minutes:* paper sketches of Home, one question step, the demand reveal and the pickup pass. Photograph them into `docs/process/sketches/`.
 
 ### Task B2: The master prompt and the first draft
@@ -1080,7 +1190,7 @@ ls ../pass-it-back-make ../pass-it-back-make/styles ../pass-it-back-make/compone
 
 Expected: `styles/globals.css`, `components/ui/`, `components/screens/`, `components/pib/`.
 
-- [ ] **Step 2: Port the theme.**
+- [ ] **Step 2: Port the theme.** Task A6 already set the Game Day tokens, fonts, chamfers and stripes, so this step reconciles them rather than rewriting them. Keep our values unless Make's clearly look better and still pass contrast.
 - Copy Make's `:root` values into our token names: background, foreground, primary(+foreground), muted(+foreground), accent(+foreground), border, ring, radius.
 - Add any other token Make's `components/ui` will use (e.g. card, popover, secondary, destructive, input), together with its `@theme inline` mapping.
 - Bring Make's font setup across: the `@import` of Google Fonts, or `<link>` tags in `index.html`, plus the `font-family` rules for body and headings.
@@ -1095,7 +1205,7 @@ Run: `npm test` → all pass (the tests don't depend on colors). Run: `npm run b
 ### Task C2: Port the demo-path screens, one per commit
 
 **Order:**
-1. `HomeScreen`
+1. `HomeScreen` + `SideNav` (check both layouts)
 2. `NeedGearFlow` + `PickupPassScreen`
 3. `GiveGearFlow` + `DemandReveal`
 4. `DropoffPassScreen`
