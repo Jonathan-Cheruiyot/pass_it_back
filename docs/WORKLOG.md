@@ -79,3 +79,9 @@ Every task ends with an entry here. Tuesday's documentation is written from this
   - Seed codes come from a fixed generator run and skip the demo's `PK4Y` / `DR4Y`.
 - **AI:** Claude wrote the seed and checked the constraints; the numbers come from spec §5.6.
 - **Evidence:** `src/data/seed.test.ts`; 11 tests passing.
+
+### 2026-12-07 18:26 · A3: Matching and status rules · Evan + Claude Code (Opus 5.5)
+- **Did:** `src/store/logic.ts`: pure functions for nicknames, counts, demand, hub sorting, asking, giving, hub check-in and "It fits!". 18 tests with small inline fixtures, which failed and then passed (29 in total).
+- **Decided:** A hub check-in compares codes after normalizing **both** sides, and only looks at the selected hub's drop-offs. **Why:** a person typing "dr4y" or a code from another hub gets a clear answer instead of checking in the wrong gear.
+- **AI:** Claude wrote the tests from the plan's list, then the rules from spec §5.5. Every function returns new objects; one test checks that the input isn't mutated.
+- **Evidence:** `src/store/logic.test.ts`.
