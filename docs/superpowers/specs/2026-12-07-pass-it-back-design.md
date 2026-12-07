@@ -142,7 +142,7 @@
 | Area | Decision | Why |
 |---|---|---|
 | App | Vite + React + TypeScript | Same stack Make generates, so copied code drops in |
-| Styling | Tailwind CSS v4 with shadcn/ui components and its CSS-variable theme tokens (`src/styles/globals.css`) | Make's output uses Tailwind and shadcn-style `components/ui` with a `globals.css` theme, so porting the look is mostly a token swap |
+| Styling | Tailwind CSS v4 with shadcn-style CSS-variable theme tokens (`src/styles/globals.css`). The shadcn/ui components arrive with the Make port: we copy the `components/ui` files the ported screens use. We don't run the shadcn CLI, because its setup is interactive and fragile. | Make's output uses Tailwind and shadcn-style `components/ui` with a `globals.css` theme, so porting the look is mostly a token swap |
 | Icons | `lucide-react` | Make's default icon set |
 | Routing | React Router with **hash routing** (`#/give`) | Refreshing on GitHub Pages never 404s, and the browser Back button works |
 | State | One client-side store exposed through hooks; persisted to `localStorage` under a versioned key; seeded on first load; "Reset demo" restores the seed | No backend needed; the demo survives refreshes |
@@ -194,7 +194,7 @@ HomeScreen                         GiveGearFlow: demand reveal
 │ └────────────┘└────────────┘ │   │  Closest: Eastside Rec Center│
 │ ┌──────────────────────────┐ │   │  0.8 mi                      │
 │ │ I need gear            → │ │   │ ┌──────────────────────────┐ │
-│ └──────────────────────────┘ │   │ │ Pass them back         → │ │
+│ └──────────────────────────┘ │   │ │ Pass it back           → │ │
 │ ┌──────────────────────────┐ │   │ └──────────────────────────┘ │
 │ │ I have gear to give    → │ │   └──────────────────────────────┘
 │ └──────────────────────────┘ │
@@ -392,8 +392,8 @@ A Vitest test runs this same script against the store and asserts every number a
 
 1. Clone `pass-it-back-make` into a **sibling folder** (`C:\Users\cheru\pass-it-back-make`). Never nest it in this repo.
 2. **Theme first:** port Make's `globals.css` tokens (colors, radius, fonts) into `src/styles/globals.css`.
-3. **Components:** keep this repo's shadcn components. Copy one of Make's versions only if Make changed it.
-   - When copying Make code, strip version pins from imports (`pkg@1.2.3` → `pkg`) and install any missing packages.
+3. **Components:** copy the `components/ui` files that the ported screens import from Make.
+   - Strip version pins from imports (`pkg@1.2.3` → `pkg`) and install any missing packages.
 4. **Screens, one at a time, in demo order** *(Claude's call)*: Home → step flows → demand reveal → passes → My activity → Hub desk → About. Porting the theme first gives the whole app the look in one low-risk step; each screen after that is a separate commit that keeps the app working and deployable.
    - Bring Make's markup and classes onto this repo's screen.
    - Data comes from the store hooks and navigation from the router.

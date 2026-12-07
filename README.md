@@ -83,9 +83,11 @@ npm run build    # production build
 
 ## Project docs
 
+- [Team checklist](docs/TEAM_CHECKLIST.md): who does what, and when
 - [Design doc](docs/superpowers/specs/2026-12-07-pass-it-back-design.md): goals, screens, data model, matching rules, demo script
 - [Build plan](docs/superpowers/plans/2026-12-07-pass-it-back.md): the task-by-task plan we built from
 - [Work log](docs/WORKLOG.md): what we built, when, the decisions we made and how we used AI
+- [Figma Make kit](design/figma-make/): the guidelines, prompts and visual directions behind the design
 
 ## Team
 
