@@ -3,6 +3,7 @@ import { AppFooter } from '@/components/pib/AppFooter'
 import { AppHeader } from '@/components/pib/AppHeader'
 import { SideNav } from '@/components/pib/SideNav'
 import { useIsDesktop } from '@/lib/useIsDesktop'
+import { AboutScreen } from '@/screens/AboutScreen'
 import { ActivityScreen } from '@/screens/ActivityScreen'
 import { DropoffPassScreen } from '@/screens/DropoffPassScreen'
 import { GiveGearFlow } from '@/screens/GiveGearFlow'
@@ -51,6 +52,7 @@ export function AppRoutes() {
         <Route path="donation/:id" element={<DropoffPassScreen />} />
         <Route path="activity" element={<ActivityScreen />} />
         <Route path="hub" element={<HubDeskScreen />} />
+        <Route path="about" element={<AboutScreen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

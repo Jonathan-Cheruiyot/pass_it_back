@@ -173,3 +173,8 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **Plain-build screenshots:** `docs/process/plain-build/00-home-laptop.png` (1440×900) and `01-home` … `10-hub-desk` (390×844). Taken from a local production build (`vite preview`), because the live link isn't up yet (Pages is still off). It's the same build that will deploy.
 - **AI:** Claude wrote the tests and screens, then drove Chrome through the whole demo with Playwright to verify it and capture the screenshots.
 - **Screens done:** from here on, Jon's port owns the screen files.
+
+### 2026-12-07 20:10 · A10: About · Evan + Claude Code (Opus 5.5)
+- **Did:** `AboutScreen` at `/about` in Home's card style: "Why this matters" (the Aspen / Project Play statistic, quoted with a link to the source), "How it works", "What's real and what's demo" (with its own Reset demo button), and "Who made this" (Jonathan Cheruiyot, Evan Soreefan, Sai Porumamilla, and the Food for Kicks line). 1 test (68 in total).
+- **Decided:** The source link opens in a new tab and says so to screen readers. `/about` stays out of `COPY_PATHS`, because it quotes "low-income" as research (the plan's one exception).
+- **AI:** Claude wrote the test and the page and checked it at 390, 320 and 1440 px (no overflow).
