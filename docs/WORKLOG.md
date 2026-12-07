@@ -120,3 +120,11 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **Found:** every deploy so far passed its tests and build, then failed at `configure-pages`. GitHub Pages isn't turned on yet (Settings → Pages → Source: GitHub Actions).
 - **AI:** Claude read the Canva slides, built the mockups and rewrote the plan sections. Jon chose the look and approved adopting the layout.
 - **Evidence:** commit `805b7bf` (plan); mockup canvas (private to Jon), row "Game Day × your Grant Helper layout".
+
+### 2026-12-07 18:40 · A6: App shell, routes and Home · Evan + Claude Code (Opus 5.5)
+- **Did:** Hash-routed shell (`StoreProvider` > `HashRouter` > `AppRoutes`) with a phone-width column centered on a toned page from 600 px. Header (wordmark, "My activity" with an attention dot plus hidden "(updates)" text), footer (For hubs · About · Reset demo, with a polite "Demo reset" announcement), the status label table in `src/lib/labels.ts`, `StatusChip`, `StatTile`, `BigChoiceButton` and Home. Test harness: `renderAt()` + `DataProbe`, a copy test (banned words, no emoji) and Home tests (counts, reset 24 → 23, unknown route → Home).
+- **Decided:**
+  - A placeholder `/need` screen so this commit's "I need gear" test passes before A7.
+  - Sport icons: lucide's `Football` is a soccer ball, so soccer uses it and American football uses `RugbyBall`.
+- **AI:** Claude built the screens and checked them in headless Chrome at 390 px, 320 px and 1280 px (no horizontal overflow).
+- **Evidence:** 45 tests passing.
