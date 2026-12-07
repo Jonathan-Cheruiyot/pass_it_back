@@ -3,9 +3,11 @@ import { AppFooter } from '@/components/pib/AppFooter'
 import { AppHeader } from '@/components/pib/AppHeader'
 import { SideNav } from '@/components/pib/SideNav'
 import { useIsDesktop } from '@/lib/useIsDesktop'
+import { ActivityScreen } from '@/screens/ActivityScreen'
 import { DropoffPassScreen } from '@/screens/DropoffPassScreen'
 import { GiveGearFlow } from '@/screens/GiveGearFlow'
 import { HomeScreen } from '@/screens/HomeScreen'
+import { HubDeskScreen } from '@/screens/HubDeskScreen'
 import { NeedGearFlow } from '@/screens/NeedGearFlow'
 import { PickupPassScreen } from '@/screens/PickupPassScreen'
 import { StoreProvider } from '@/store/StoreProvider'
@@ -47,6 +49,8 @@ export function AppRoutes() {
         <Route path="request/:id" element={<PickupPassScreen />} />
         <Route path="give" element={<GiveGearFlow />} />
         <Route path="donation/:id" element={<DropoffPassScreen />} />
+        <Route path="activity" element={<ActivityScreen />} />
+        <Route path="hub" element={<HubDeskScreen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

@@ -163,3 +163,13 @@ Every task ends with an entry here. Tuesday's documentation is written from this
   - The drop-off pass says "Matched to Maya, who's waiting at this hub" once it's linked. **Why:** the donor sees a nickname only, which the spec allows.
 - **AI:** Claude wrote the tests and screens and checked them in headless Chrome at 390 px and 1440 px (no overflow).
 - **Evidence:** 59 tests passing.
+
+### 2026-12-07 20:00 · A9: My activity + Hub desk · "screens done" · Evan + Claude Code (Opus 5.5)
+- **Did:** `ActivityScreen` ("Gear I asked for" / "Gear I gave", side by side on laptops; "It fits!" opens three preset thank-yous with Heart / Trophy / Smile icons; the donor's card shows "Maya's family says: …"), `HubDeskScreen` (hub select, one-tap "Check in" on expected drop-offs, a forgiving code form, results in a polite live region, a "Ready for pickup" list) and `ActivityCard`. `/activity` and `/hub` added to the copy test. 6 new tests (67 in total).
+- **Ran the full §5.7 demo in real Chrome at 390×844** from Reset demo: 23 → 24 kids, "4 kids near you need size 4Y cleats", Eastside "1 kid waiting here", drop-off pass "Matched to Maya", hub check-in "Matched to Maya: ready for pickup.", My activity "Ready for pickup" → "It fits!" → thank-you, the donor card shows it, back to 23. All 14 checks passed.
+- **Decided:**
+  - Hub desk phrasing: numbered sizes read "4Y cleats" / '10" glove'; letter and ball sizes read "Size L shin guards" / "Size 5 ball". **Why:** "L shin guards" looked like a typo in the first screenshot pass.
+  - Confetti skipped (optional). A screen-reader-only "Thank-you sent" announcement is used instead.
+- **Plain-build screenshots:** `docs/process/plain-build/00-home-laptop.png` (1440×900) and `01-home` … `10-hub-desk` (390×844). Taken from a local production build (`vite preview`), because the live link isn't up yet (Pages is still off). It's the same build that will deploy.
+- **AI:** Claude wrote the tests and screens, then drove Chrome through the whole demo with Playwright to verify it and capture the screenshots.
+- **Screens done:** from here on, Jon's port owns the screen files.
