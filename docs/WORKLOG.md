@@ -91,3 +91,9 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **Decided:** This test's numbers come from the spec and must never be edited to make it pass. **Why:** it's the safety net for Jon's port.
 - **AI:** Claude wrote it. It passed on the first run, which confirms that A2's seed and A3's rules agree with the spec.
 - **Evidence:** 30 tests passing.
+
+### 2026-12-07 18:32 · A5: Saving and the store hook · Evan + Claude Code (Opus 5.5)
+- **Did:** `src/store/storage.ts` (`loadData` / `saveData` under `pass-it-back:v1`) and `src/store/StoreProvider.tsx` with `usePassItBack()`. 8 storage tests (missing key, junk JSON, wrong shapes, throwing storage, no storage, round trip, returns a copy) and 2 provider tests (a reload keeps the demo state; two quick asks make two records).
+- **Decided:** Save **synchronously** inside each action, not in an effect, and keep the latest data in a ref. **Why:** a refresh right after a tap never loses it, and a double tap never reads stale data.
+- **AI:** Claude wrote the tests first and then the code. **Review Focus #2** (storage unavailable or corrupt) is covered.
+- **Evidence:** 40 tests passing; `oxlint` clean.
