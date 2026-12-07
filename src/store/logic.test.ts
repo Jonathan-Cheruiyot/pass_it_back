@@ -10,8 +10,11 @@ import {
   itemsReadyCount,
   kidsWaitingCount,
   needsAttention,
+  mostNeeded,
   normalizeNickname,
 } from './logic'
+import { SEED } from '@/data/seed'
+import { seedWithMaya } from '@/test/demoState'
 
 const Q = { sport: 'soccer' as const, itemId: 'soccer-cleats', size: '4Y' }
 const HUB_A: Hub = { id: 'a', name: 'Hub A', kind: 'Rec center', address: '1 A St', hours: 'Mon 1–2 pm', distanceMi: 1 }
@@ -167,5 +170,26 @@ describe('counts and attention', () => {
   test('needsAttention only when one of my requests is ready', () => {
     expect(needsAttention(data([r({ status: 'ready', mine: false }), r({ mine: true })]))).toBe(false)
     expect(needsAttention(data([r({ status: 'ready', mine: true })]))).toBe(true)
+  })
+})
+
+describe('mostNeeded', () => {
+  test('groups waiting requests by item and size, most kids first', () => {
+    expect(mostNeeded(SEED, 3)[0]).toEqual({ itemId: 'soccer-cleats', size: '4Y', count: 3 })
+    expect(mostNeeded(SEED, 3)).toHaveLength(3)
+    expect(mostNeeded(seedWithMaya(), 1)[0].count).toBe(4)
+  })
+  test('ties go to the group with the oldest request; only waiting requests count', () => {
+    const d0 = data([
+      r({ id: '1', size: '5Y', createdAt: 30 }),
+      r({ id: '2', size: '6Y', createdAt: 10 }),
+      r({ id: '3', size: '7', status: 'matched', createdAt: 1 }),
+      r({ id: '4', size: '7', status: 'ready', createdAt: 1 }),
+      r({ id: '5', size: '7', status: 'fits', createdAt: 1 }),
+    ])
+    expect(mostNeeded(d0, 5)).toEqual([
+      { itemId: 'soccer-cleats', size: '6Y', count: 1 },
+      { itemId: 'soccer-cleats', size: '5Y', count: 1 },
+    ])
   })
 })

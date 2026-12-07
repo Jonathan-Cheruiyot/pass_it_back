@@ -1,21 +1,36 @@
 import { HashRouter, Navigate, Outlet, Route, Routes } from 'react-router'
 import { AppFooter } from '@/components/pib/AppFooter'
 import { AppHeader } from '@/components/pib/AppHeader'
+import { SideNav } from '@/components/pib/SideNav'
+import { useIsDesktop } from '@/lib/useIsDesktop'
 import { HomeScreen } from '@/screens/HomeScreen'
 import { NeedGearFlow } from '@/screens/NeedGearFlow'
 import { StoreProvider } from '@/store/StoreProvider'
 
-/** Phone-width column; on wider screens it sits centered on a toned page. */
+/** Two layouts, one app: a sidebar dashboard on laptops (the showcase), a stacked column on phones. */
 function Layout() {
-  return (
-    <div className="min-h-dvh bg-background min-[600px]:bg-muted">
-      <div className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col bg-background min-[600px]:border-x min-[600px]:border-border">
-        <AppHeader />
-        <main className="flex-1 px-5 py-6">
-          <Outlet />
+  const desktop = useIsDesktop()
+  if (desktop) {
+    return (
+      <div className="flex min-h-dvh">
+        <SideNav />
+        <main className="min-w-0 flex-1 px-8 py-8">
+          <div className="mx-auto max-w-[1180px]">
+            <Outlet />
+          </div>
         </main>
-        <AppFooter />
       </div>
+    )
+  }
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <AppHeader />
+      <main className="flex-1 px-4 py-5">
+        <div className="mx-auto max-w-[560px]">
+          <Outlet />
+        </div>
+      </main>
+      <AppFooter />
     </div>
   )
 }

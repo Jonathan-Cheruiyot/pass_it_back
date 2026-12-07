@@ -140,3 +140,23 @@ export function confirmFit(d: AppData, requestId: string, thankYou: string): App
     ),
   }
 }
+
+/** The item + size combinations with the most kids waiting; ties go to the oldest request. */
+export function mostNeeded(d: AppData, limit: number): { itemId: string; size: string; count: number }[] {
+  const groups = new Map<string, { itemId: string; size: string; count: number; oldest: number }>()
+  for (const r of d.requests) {
+    if (r.status !== 'waiting') continue
+    const key = `${r.itemId}|${r.size}`
+    const g = groups.get(key)
+    if (g) {
+      g.count++
+      g.oldest = Math.min(g.oldest, r.createdAt)
+    } else {
+      groups.set(key, { itemId: r.itemId, size: r.size, count: 1, oldest: r.createdAt })
+    }
+  }
+  return [...groups.values()]
+    .sort((a, b) => b.count - a.count || a.oldest - b.oldest)
+    .slice(0, limit)
+    .map(({ itemId, size, count }) => ({ itemId, size, count }))
+}

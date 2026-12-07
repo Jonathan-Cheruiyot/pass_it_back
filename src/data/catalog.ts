@@ -36,3 +36,9 @@ export function itemsForSport(sport: SportId): ItemType[] {
 export function sportName(sport: SportId): string {
   return SPORTS.find(s => s.id === sport)?.name ?? sport
 }
+
+/** "Soccer cleats", "Baseball glove": the sport plus the item, for headings and lists. */
+export function gearName(itemId: string): string {
+  const item = itemById(itemId)
+  return `${sportName(item.sport)} ${item.name.toLowerCase()}`
+}

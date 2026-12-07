@@ -128,3 +128,18 @@ Every task ends with an entry here. Tuesday's documentation is written from this
   - Sport icons: lucide's `Football` is a soccer ball, so soccer uses it and American football uses `RugbyBall`.
 - **AI:** Claude built the screens and checked them in headless Chrome at 390 px, 320 px and 1280 px (no horizontal overflow).
 - **Evidence:** 45 tests passing.
+
+### 2026-12-07 19:05 · A6 (redone): Game Day theme, phone + laptop shell, Home dashboard · Evan + Claude Code (Opus 5.5)
+- **Did:** Pulled Jon's new A6–A10 and rebuilt A6 to match:
+  - the real Game Day tokens, Barlow Condensed + Inter, the chamfer utilities with inset focus rings, and the mowed-field stripes
+  - `useIsDesktop()` (900 px) switching between header/footer and a `SideNav` with an active pill, a Volt "23" count chip, the attention dot, the QR pitch card and Reset demo
+  - Home as a dashboard: a greeting with the count on Volt, a "Right now" scoreboard, "Most needed right now" with `SegmentedBar`s, "Hubs near you" and "How it works"
+  - `mostNeeded()` in `logic.ts`, `gearName()` in the catalog, `LIVE_URL`
+  - tests for all of it, including a laptop-layout test that stubs `matchMedia`
+- **Decided:**
+  - The `Wordmark` lives in `AppHeader.tsx` (exported for `SideNav`). **Why:** keeps `components/pib/` to the exact names Make maps onto.
+  - Reset logic is shared through `src/lib/useResetDemo.ts`, so the footer and the sidebar announce "Demo reset" the same way.
+  - Under 900 px, the content column is capped at 560 px, so tablets don't stretch.
+- **Merge note:** Jon's design commit and our first A6 both touched the WORKLOG. Rebased and kept both entries.
+- **AI:** Claude rebuilt the screens and checked them in headless Chrome at 390, 320 and 1440 px (no overflow; fonts load).
+- **Evidence:** 47 tests passing.

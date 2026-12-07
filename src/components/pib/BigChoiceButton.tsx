@@ -7,25 +7,25 @@ interface BigChoiceButtonProps {
   label: string
   helper: string
   icon: LucideIcon
-  variant?: 'primary' | 'secondary'
+  variant?: 'primary' | 'accent'
 }
 
-/** One of Home's two big doors: a real link styled as a large button. */
+/** One of Home's two big doors: a real link styled as a large cut-corner button. */
 export function BigChoiceButton({ to, label, helper, icon: Icon, variant = 'primary' }: BigChoiceButtonProps) {
   return (
     <Link
       to={to}
       className={cn(
-        'flex min-h-20 items-center gap-4 rounded-lg border-2 px-4 py-4 transition-colors',
+        'chamfer-sm flex min-h-18 flex-1 items-center gap-3 px-4 py-3 transition-colors',
         variant === 'primary'
-          ? 'border-primary bg-primary text-primary-foreground hover:bg-primary/90'
-          : 'border-primary bg-background text-foreground hover:bg-accent',
+          ? 'bg-primary text-primary-foreground hover:bg-primary-deep'
+          : 'bg-accent text-accent-foreground hover:brightness-95',
       )}
     >
-      <Icon aria-hidden="true" className="size-8 shrink-0" />
+      <Icon aria-hidden="true" className="size-7 shrink-0" />
       <span className="flex-1">
-        <span className="block text-lg font-bold">{label}</span>
-        <span className={cn('block text-sm', variant === 'primary' ? 'text-primary-foreground/90' : 'text-muted-foreground')}>{helper}</span>
+        <span className="block font-display text-2xl leading-tight font-bold uppercase tracking-wide">{label}</span>
+        <span className="block text-sm opacity-90">{helper}</span>
       </span>
       <ArrowRight aria-hidden="true" className="size-6 shrink-0" />
     </Link>
