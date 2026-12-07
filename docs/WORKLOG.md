@@ -143,3 +143,13 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **Merge note:** Jon's design commit and our first A6 both touched the WORKLOG. Rebased and kept both entries.
 - **AI:** Claude rebuilt the screens and checked them in headless Chrome at 390, 320 and 1440 px (no overflow; fonts load).
 - **Evidence:** 47 tests passing.
+
+### 2026-12-07 19:20 · A7: Ask for gear + pickup pass · Evan + Claude Code (Opus 5.5)
+- **Did:** `NeedGearFlow` (sport → item → size → nickname → hub → review), `PickupPassScreen`, and the components `StepHeader` (Back, "Step X of 6", `SegmentedBar`), `OptionTile`, `SizeChip`, `HubCard`, `StatusTimeline` and `CodePass` (+ `PassNotFound`). The routes `/need` and `/request/:id`; `/need` added to the copy test. 6 new tests: happy path, progress, Back, blank nickname, double tap, unknown pass.
+- **Decided:**
+  - The review step has a "Change" button on each row that jumps back to that question (heuristic: user control, edit from review).
+  - Changing the sport clears the item and size, and changing the item clears the size, so a stale size can't carry over.
+  - Focus moves to each new question's heading (not on first load), for keyboard and screen-reader users.
+  - Submit is guarded by a ref **and** disabled; the pass opens with `replace`, so Back doesn't resubmit.
+- **AI:** Claude wrote the tests, then the screens, then clicked through in headless Chrome at 390, 320 and 1440 px (no overflow).
+- **Evidence:** 54 tests passing.

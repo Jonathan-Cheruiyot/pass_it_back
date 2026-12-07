@@ -5,6 +5,7 @@ import { SideNav } from '@/components/pib/SideNav'
 import { useIsDesktop } from '@/lib/useIsDesktop'
 import { HomeScreen } from '@/screens/HomeScreen'
 import { NeedGearFlow } from '@/screens/NeedGearFlow'
+import { PickupPassScreen } from '@/screens/PickupPassScreen'
 import { StoreProvider } from '@/store/StoreProvider'
 
 /** Two layouts, one app: a sidebar dashboard on laptops (the showcase), a stacked column on phones. */
@@ -41,6 +42,7 @@ export function AppRoutes() {
       <Route element={<Layout />}>
         <Route index element={<HomeScreen />} />
         <Route path="need" element={<NeedGearFlow />} />
+        <Route path="request/:id" element={<PickupPassScreen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
