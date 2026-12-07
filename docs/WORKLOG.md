@@ -63,3 +63,19 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **Decided:** Jon chose Native execution (Claude recommended it for speed tonight) and wants to see the three looks before writing the Figma Make prompt. He'll send his overall idea for layout and design next.
 - **AI:** Claude ran the setup commands, built the mockups, and checked their layout for overflow (fixed a "Step 5 of 7" label that could wrap). Jon picks the direction.
 - **Evidence:** commit `7ab216b`; mockup canvas https://claude.ai/artifact/45bDg1NHuGd1U4CKimwJcD (private to Jon).
+
+### 2026-12-07 18:16 · A1: Scaffold, tests and deploy · Evan + Claude Code (Opus 5.5)
+- **Did:** Scaffolded Vite 8 + React 19 + TypeScript 7 from the `react-ts` template beside our docs. Added Tailwind 4, React Router 8, `qrcode.react`, `lucide-react`, Vitest 5 + Testing Library + jsdom, the `@/` alias, the `/pass_it_back/` base, shadcn-named theme tokens in `src/styles/globals.css`, `cn()`, a smoke test and the GitHub Pages workflow (test → build → deploy).
+- **Decided:** Neutral placeholder palette (deep green primary on warm off-white, all AA). Display face is a serif stack (Georgia) so Inter/system-ui is never the display face, even before the Make port. **Why:** the plain build should already follow the visual rules; Part C swaps the values.
+- **Setup on Evan's laptop (WSL):** Git in WSL couldn't reach Windows' credential manager, so the repo's local git config now points at `C:\Program Files\Git\mingw64\bin\git-credential-manager.exe`. Pushing works.
+- **AI:** Claude Code ran the scaffold, watched the smoke test fail on the template `App`, made it pass, checked the build and dev server, and confirmed every pinned GitHub Action tag exists.
+- **Evidence:** commit `0b8310d`. The first Actions run passed test + build but stopped at `configure-pages`: **Pages isn't enabled yet** (Jon: Settings → Pages → Source: GitHub Actions, then re-run the workflow).
+
+### 2026-12-07 18:21 · A2: Data contract, catalog, hubs, codes, seed · Evan + Claude Code (Opus 5.5)
+- **Did:** `src/data/types.ts` (exact contract), catalog (4 sports, 10 items), the 4 fictional hubs, `src/lib/codes.ts` (look-alike-free 4-character codes) and the seed. Tests first: 4 code tests and 6 seed tests, which failed and then passed.
+- **Decided:**
+  - The 3 waiting 4Y-cleats kids are at **three different hubs** (Lincoln, Riverside, Northgate). **Why:** if two were at one hub, that hub would outrank Eastside in the donor's hub list and the demo's "1 kid waiting here" at Eastside wouldn't come first.
+  - No received item shares an item and size with any waiting kid, and no one waits for size 12 soccer cleats. **Why:** keeps the "nothing matches yet" and "nobody waiting" paths predictable.
+  - Seed codes come from a fixed generator run and skip the demo's `PK4Y` / `DR4Y`.
+- **AI:** Claude wrote the seed and checked the constraints; the numbers come from spec §5.6.
+- **Evidence:** `src/data/seed.test.ts`; 11 tests passing.
