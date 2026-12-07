@@ -12,9 +12,9 @@
 ## 6:15: Kickoff (all three, 15 min)
 
 **Jon (repo owner):**
-- [ ] Settings → General → Danger Zone → **Change visibility → Public**
-- [ ] Settings → Pages → Build and deployment → Source: **GitHub Actions**
-- [ ] Settings → Collaborators → **Add Evan and Sai** (they accept the email invite)
+- [x] Settings → General → Danger Zone → **Change visibility → Public** *(confirmed public)*
+- [ ] Settings → Pages → Build and deployment → Source: **GitHub Actions** — **still off as of 8:15 PM.** Every run passes tests + build, then stops at `configure-pages`. After switching it on, re-run the latest workflow.
+- [x] Settings → Collaborators → **Add Evan and Sai** (they accept the email invite) *(Evan can push)*
 
 **Together:**
 - [x] Pick the look. **Done: Game Day in the Grant Helper layout** (phone + laptop). It's in `design/figma-make/Guidelines.md`.
@@ -22,30 +22,30 @@
 If the live link shows a 404, Pages isn't on yet. Go to Settings → Pages → Source: **GitHub Actions**, then re-run the latest workflow in the **Actions** tab.
 
 **Evan (one-time setup on his laptop, about 10 min):**
-- [ ] Accept the GitHub collaborator invite (email, or github.com/notifications).
-- [ ] `node --version` must show **v22.12 or newer**. If it doesn't, install Node 24 LTS from nodejs.org.
-- [ ] `git clone https://github.com/Jonathan-Cheruiyot/pass_it_back` and `cd pass_it_back`.
-- [ ] *Recommended:* install the superpowers plugin in Claude Code:
+- [x] Accept the GitHub collaborator invite (email, or github.com/notifications).
+- [x] `node --version` must show **v22.12 or newer**. If it doesn't, install Node 24 LTS from nodejs.org.
+- [x] `git clone https://github.com/Jonathan-Cheruiyot/pass_it_back` and `cd pass_it_back`.
+- [ ] *Recommended (skipped: the plan was followed task by task without it):* install the superpowers plugin in Claude Code:
   - `/plugin marketplace add obra/superpowers-marketplace`
   - `/plugin install superpowers@superpowers-marketplace`
   - restart Claude Code
-- [ ] Open Claude Code in `pass_it_back`, run `/model sonnet`, and paste:
+- [x] Open Claude Code in `pass_it_back`, run `/model sonnet`, and paste:
   > Read docs/superpowers/specs/2026-12-07-pass-it-back-design.md and docs/TEAM_CHECKLIST.md. Then use superpowers:executing-plans to execute Part A (Tasks A1–A10) of docs/superpowers/plans/2026-12-07-pass-it-back.md in order, checking off steps as you go. After each task, give a one-line summary and keep going unless something fails or a step needs Jon (like GitHub settings).
-- [ ] The first `git push` may ask Evan to sign in to GitHub. That's expected.
+- [x] The first `git push` may ask Evan to sign in to GitHub. That's expected.
 
 ## 6:30–9:00: Build and design at the same time
 
 **Evan + Sai (Claude Code on Evan's laptop):**
-- [ ] A1: scaffold, tests and deploy (**live link by about 7:00**)
-- [ ] A2: data and sample data
-- [ ] A3: matching rules
-- [ ] A4: demo-script test
-- [ ] A5: saving + store
-- [ ] **Before A6: run `git pull`.** Tasks A6–A10 changed (two layouts, the Game Day theme). Tell Claude to re-read those tasks in the plan.
-- [ ] A6: app shell (phone + laptop) + Home dashboard
-- [ ] A7: ask flow + pickup pass
-- [ ] A8: give flow + demand reveal + drop-off pass
-- [ ] A9: My activity + Hub desk. Post **"screens done"** and save the plain-build screenshots.
+- [x] A1: scaffold, tests and deploy (**live link by about 7:00**)
+- [x] A2: data and sample data
+- [x] A3: matching rules
+- [x] A4: demo-script test
+- [x] A5: saving + store
+- [x] **Before A6: run `git pull`.** Tasks A6–A10 changed (two layouts, the Game Day theme). Tell Claude to re-read those tasks in the plan.
+- [x] A6: app shell (phone + laptop) + Home dashboard
+- [x] A7: ask flow + pickup pass
+- [x] A8: give flow + demand reveal + drop-off pass
+- [x] A9: My activity + Hub desk. Post **"screens done"** and save the plain-build screenshots.
 - [ ] Sai, alongside: optional paper sketches (Task B1), test each deploy on a phone, keep the WORKLOG honest.
 
 **Jon (Figma Make):**
@@ -64,7 +64,7 @@ If the live link shows a 404, Pages isn't on yet. Go to Settings → Pages → S
 **Evan + Sai:**
 - [ ] A11: whole-build review (`/model opus`; the prompt is in the plan). Screen-file findings go to Jon.
 - [ ] D1: think-aloud test with 1–3 people → `docs/feedback.md`
-- [ ] A10: About + desktop panel (if there's time)
+- [x] A10: About (the desktop QR panel moved into the sidebar in A6)
 - [ ] Fix what the testers ran into
 
 ## 10:30–11:59: Harden and submit (all three, Task D2)
