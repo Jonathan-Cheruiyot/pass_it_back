@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest'
 import { renderAt } from './renderAt'
 
-export const COPY_PATHS = ['/', '/need']
+export const COPY_PATHS = ['/', '/need', '/give']
 
 test.each(COPY_PATHS)('copy on %s follows the language guide and has no emoji', path => {
   renderAt(path)

@@ -42,3 +42,8 @@ export function gearName(itemId: string): string {
   const item = itemById(itemId)
   return `${sportName(item.sport)} ${item.name.toLowerCase()}`
 }
+
+/** "Size 4Y" for shoes and gloves; ball sizes already read "Size 5". */
+export function sizeLabel(size: string): string {
+  return size.startsWith('Size ') ? size : `Size ${size}`
+}

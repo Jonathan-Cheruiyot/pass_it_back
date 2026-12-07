@@ -153,3 +153,13 @@ Every task ends with an entry here. Tuesday's documentation is written from this
   - Submit is guarded by a ref **and** disabled; the pass opens with `replace`, so Back doesn't resubmit.
 - **AI:** Claude wrote the tests, then the screens, then clicked through in headless Chrome at 390, 320 and 1440 px (no overflow).
 - **Evidence:** 54 tests passing.
+
+### 2026-12-07 19:40 · A8: Give gear, demand reveal, drop-off pass · Evan + Claude Code (Opus 5.5)
+- **Did:** `GiveGearFlow` (sport → item → size → condition → reveal → hub → review), `DemandReveal` (Pitch Green hero, Volt count-up, jersey-patch initials, the full sentence in the DOM for screen readers), `MatchChecklist` ("Matched by size · 3 of 3 fit"), `DropoffPassScreen` (ticket, hub, "What to bring", the family's thank-you), and the routes `/give` and `/donation/:id`. 4 new tests: happy path, nobody waiting, singular, unknown pass.
+- **Decided:**
+  - The reveal step's heading is "Here's who it could help". The big number is `aria-hidden`; one sentence carries the meaning for screen readers.
+  - The reduced-motion count-up is derived, not set in an effect: the number simply appears.
+  - Ball sizes already say "Size 5", so the sentence reads "size 5 ball", not "size Size 5" (`sizeLabel()` in the catalog).
+  - The drop-off pass says "Matched to Maya, who's waiting at this hub" once it's linked. **Why:** the donor sees a nickname only, which the spec allows.
+- **AI:** Claude wrote the tests and screens and checked them in headless Chrome at 390 px and 1440 px (no overflow).
+- **Evidence:** 59 tests passing.
