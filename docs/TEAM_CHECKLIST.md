@@ -19,10 +19,17 @@
 **Together:**
 - [ ] Pick the look in `design/figma-make/style-directions.md`: **A** Game Day · **B** Neighborhood · **C** Clean Civic (Task B1)
 
-**Evan:**
-- [ ] `git clone https://github.com/Jonathan-Cheruiyot/pass_it_back`
-- [ ] Open Claude Code in that folder, run `/model sonnet`, and paste:
-  > Read docs/superpowers/specs/2026-12-07-pass-it-back-design.md, then execute Part A of docs/superpowers/plans/2026-12-07-pass-it-back.md task by task, checking off steps as you go. After each task, give a one-line summary and keep going unless something fails.
+**Evan (one-time setup on his laptop, about 10 min):**
+- [ ] Accept the GitHub collaborator invite (email, or github.com/notifications).
+- [ ] `node --version` must show **v22.12 or newer**. If it doesn't, install Node 24 LTS from nodejs.org.
+- [ ] `git clone https://github.com/Jonathan-Cheruiyot/pass_it_back` and `cd pass_it_back`.
+- [ ] *Recommended:* install the superpowers plugin in Claude Code:
+  - `/plugin marketplace add obra/superpowers-marketplace`
+  - `/plugin install superpowers@superpowers-marketplace`
+  - restart Claude Code
+- [ ] Open Claude Code in `pass_it_back`, run `/model sonnet`, and paste:
+  > Read docs/superpowers/specs/2026-12-07-pass-it-back-design.md and docs/TEAM_CHECKLIST.md. Then use superpowers:executing-plans to execute Part A (Tasks A1–A10) of docs/superpowers/plans/2026-12-07-pass-it-back.md in order, checking off steps as you go. After each task, give a one-line summary and keep going unless something fails or a step needs Jon (like GitHub settings).
+- [ ] The first `git push` may ask Evan to sign in to GitHub. That's expected.
 
 ## 6:30–9:00: Build and design at the same time
 
@@ -52,6 +59,7 @@
   > Read the spec, then execute Part C of docs/superpowers/plans/2026-12-07-pass-it-back.md. The Make repo is github.com/Jonathan-Cheruiyot/pass-it-back-make.
 
 **Evan + Sai:**
+- [ ] A11: whole-build review (`/model opus`; the prompt is in the plan). Screen-file findings go to Jon.
 - [ ] D1: think-aloud test with 1–3 people → `docs/feedback.md`
 - [ ] A10: About + desktop panel (if there's time)
 - [ ] Fix what the testers ran into

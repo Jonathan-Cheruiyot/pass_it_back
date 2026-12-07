@@ -1,6 +1,6 @@
 # Pass It Back Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. The team chose **Native** execution: one session works through the tasks in order, then Task A11 runs one whole-build review. Steps use checkbox (`- [ ]`) syntax for tracking. If the superpowers plugin isn't installed, follow the tasks in order and check off each step.
 
 **Goal:** A public, mobile-first web prototype where a family asks for sports gear by size, a donor sees how many kids nearby need that exact size, a hub checks the gear in, and the family taps "It fits!" and the donor gets a thank-you. The look is designed in Figma Make.
 
@@ -261,7 +261,7 @@ test('renders the app name', () => {
 - [ ] **Step 5: Run it and watch it fail.**
 
 Run: `npm test`
-Expected: FAIL, because the template App has no "Pass It Back" heading.
+Expected: FAIL. Vitest reports "1 failed", either because the template `App.tsx` still imports the files deleted in Step 1 or because it has no "Pass It Back" heading. (In a dry run on Dec 7 with Vite 8.4.1, TypeScript 7.0.2 and Vitest 5.1.2, this step failed, then Steps 6–7 passed and the build was clean.)
 
 - [ ] **Step 6: Make `src/App.tsx` render an `<h1>Pass It Back</h1>` placeholder (Task A6 replaces it).**
 
@@ -999,6 +999,25 @@ Run: `npm test -- src/screens/AboutScreen.test.tsx` → FAIL.
 Run: `npm test` → all pass.
 
 - [ ] **Step 6: WORKLOG entry. Commit `feat: about page and desktop side panel` and push.**
+
+---
+
+### Task A11: Whole-build review (Evan's laptop, about 9:00, while Jon ports)
+
+The Native run's single review of the whole build.
+
+- [ ] **Step 1: Switch to the most capable model** (`/model opus`).
+- [ ] **Step 2: Ask for the review:**
+
+> Use superpowers:requesting-code-review to review every commit since `eee9032` against `docs/superpowers/specs/2026-12-07-pass-it-back-design.md` and this plan. Focus on the matching rules, the seed numbers, storage fallbacks, the Review Focus list, accessibility and the copy rules. Report findings; don't edit screen files.
+
+If the plugin isn't installed, use `/code-review`.
+
+- [ ] **Step 3: Fix the findings.**
+  - Fix findings in `src/store/`, `src/data/`, `src/lib/` and the tests here.
+  - For findings in screen files, post them to Jon, because his port owns those files from 9:00.
+  - Then `npm test` → all pass.
+- [ ] **Step 4: WORKLOG entry** (what the review caught). Commit `fix: review findings` and push.
 
 ---
 
