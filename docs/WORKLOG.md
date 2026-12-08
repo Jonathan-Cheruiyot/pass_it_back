@@ -195,3 +195,14 @@ Every task ends with an entry here. Tuesday's documentation is written from this
   6. Spec §5.5 says "Matched: gear is on its way to your hub", but the plan's exact-copy table (and the UI) says "Matched: on its way". Pick one and update the spec, the guidelines and the UI together.
 - **Verified:** 76 tests passing; clean build; the full §5.7 demo re-run in Chrome with a page reload in the middle. State survives, and all 15 checks pass.
 - **AI:** The review agent (Claude Opus) found the issues. Claude Code wrote the fixes and tests. **We** chose to fix store/lib/tests now and route the screen items to Jon, per the plan's 9:00 ownership rule.
+
+### 2026-12-07 19:30 · D2 pre-check: accessibility and layout (automated) · Evan + Claude Code (Opus 5.5)
+- **Did:** Ran D2's checks against the current build (`vite preview`) in Chrome, so tonight's hardening starts from known results.
+  - **Contrast:** computed WCAG ratios for every theme pair used for text. All pass AA, the lowest being 6.27:1 (Slate on Turf tint). Volt is only ever on Pitch Green (6.40:1) or behind Ink (14.30:1).
+  - **Widths:** all 8 routes, with the demo records in place, at 320 px and 1024 px: no horizontal overflow. The only element wider than the screen is Home's decorative center-circle, which its card clips.
+  - **Keyboard:** 19 tab stops through Home and the ask flow. All show a visible focus indicator (outline, or the inset ring on chamfered elements), and every target is at least 44 px tall. Choosing an answer by keyboard moves focus to the next question's heading.
+  - **Reduced motion:** the reveal shows the final count immediately, with no count-up.
+  - **No page errors** anywhere.
+- **Found, for Jon (item 7 on the A11 list):** text inputs and the hub `<select>` use `ring-border` (#DCDCD2 on white = 1.38:1). Form fields need 3:1 for their boundary (WCAG 1.4.11). Use something like `ring-foreground/40` or `ring-muted-foreground` on `NeedGearFlow`'s nickname input and `HubDeskScreen`'s select and code input.
+- **Still needs people:** D1 (think-aloud) and D2's phone run-throughs on the live link once Pages is on.
+- **AI:** Claude wrote and ran the check scripts. One "focus lost" result turned out to be the script pressing Enter on a nav link; a direct trace confirmed focus lands on the next question.
