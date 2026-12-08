@@ -23,7 +23,7 @@ const primaryButton =
 export function NeedGearFlow() {
   const navigate = useNavigate()
   const { askForGear } = usePassItBack()
-  const { step, goTo, next, back, advanceSoon } = useStepper(TITLES.length)
+  const { step, backward, goTo, next, back, advanceSoon } = useStepper(TITLES.length)
   const [sport, setSport] = useState<SportId | null>(null)
   const [itemId, setItemId] = useState<string | null>(null)
   const [size, setSize] = useState<string | null>(null)
@@ -47,6 +47,9 @@ export function NeedGearFlow() {
   return (
     <div className="mx-auto max-w-[560px]">
       <StepHeader title={TITLES[step]} step={step + 1} total={TITLES.length} onBack={() => (step === 0 ? navigate('/') : back())} />
+
+      {/* Keyed so each step replays its entrance; the header above stays put. */}
+      <div key={step} className={backward ? 'step-in-back' : 'step-in'}>
 
       {step === 0 && (
         <div className="space-y-3">
@@ -157,7 +160,7 @@ export function NeedGearFlow() {
               <div key={row.term} className="flex items-center gap-3 py-3">
                 <dt className="label-caps w-24 shrink-0 text-sm text-muted-foreground">{row.term}</dt>
                 <dd className="flex-1 font-semibold">{row.value}</dd>
-                <button type="button" onClick={() => goTo(row.at)} aria-label={`Change ${row.term.toLowerCase()}`} className="min-h-11 px-2 text-sm font-semibold text-primary underline underline-offset-4">
+                <button type="button" onClick={() => goTo(row.at)} aria-label={`Change ${row.term.toLowerCase()}`} className="min-h-11 px-2 text-sm font-semibold text-primary-ink underline underline-offset-4">
                   Change
                 </button>
               </div>
@@ -168,6 +171,7 @@ export function NeedGearFlow() {
           </button>
         </div>
       )}
+      </div>
     </div>
   )
 }

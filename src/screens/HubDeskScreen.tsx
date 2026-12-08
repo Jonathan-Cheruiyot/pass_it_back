@@ -95,7 +95,7 @@ export function HubDeskScreen() {
         <button type="submit" className={checkInButton}>Check in</button>
       </form>
 
-      <p ref={resultRef} tabIndex={-1} role="status" aria-live="polite" aria-label="Check-in result" className="min-h-6 font-semibold text-primary-deep">{message}</p>
+      <p ref={resultRef} tabIndex={-1} role="status" aria-live="polite" aria-label="Check-in result" className="min-h-6 font-semibold text-primary-deep-ink">{message}</p>
 
       <div className="grid gap-5 min-[900px]:grid-cols-2">
         <section aria-labelledby="expected-heading" className="chamfer-lg space-y-3 bg-card p-5">

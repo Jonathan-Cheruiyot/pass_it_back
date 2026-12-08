@@ -1,10 +1,10 @@
 import { QRCodeSVG } from 'qrcode.react'
 import { Link } from 'react-router'
 
-/** A white ticket: QR plus the code printed big below it, so it works without a scanner too. */
+/** A white ticket (white in dark mode too, for scanners): QR plus the code printed big below it, so it works without a scanner too. */
 export function CodePass({ label, code, qrValue }: { label: 'Pickup code' | 'Drop-off code'; code: string; qrValue: string }) {
   return (
-    <div className="chamfer-lg flex flex-col items-center gap-3 border-2 border-dashed border-primary/30 bg-card px-5 py-6">
+    <div className="chamfer-lg flex flex-col items-center gap-3 border-2 border-dashed border-primary/30 bg-card px-5 light py-6">
       <QRCodeSVG value={qrValue} size={168} title={`${label} ${code}`} fgColor="#063D27" marginSize={1} />
       <p className="label-caps text-sm text-muted-foreground">{label}</p>
       <p className="font-mono text-5xl font-bold tracking-[0.2em]">{code}</p>

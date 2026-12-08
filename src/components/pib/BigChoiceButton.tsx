@@ -16,7 +16,7 @@ export function BigChoiceButton({ to, label, helper, icon: Icon, variant = 'prim
     <Link
       to={to}
       className={cn(
-        'chamfer-sm flex min-h-18 flex-1 items-center gap-3 px-4 py-3 transition-colors',
+        'chamfer-sm flex min-h-18 flex-1 items-center gap-3 px-4 py-3 transition-[color,background-color,scale] active:duration-0',
         variant === 'primary'
           ? 'bg-primary text-primary-foreground hover:bg-primary-deep'
           : 'bg-accent text-accent-foreground hover:brightness-95',
