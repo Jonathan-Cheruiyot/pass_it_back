@@ -64,7 +64,7 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **AI:** Claude ran the setup commands, built the mockups, and checked their layout for overflow (fixed a "Step 5 of 7" label that could wrap). Jon picks the direction.
 - **Evidence:** commit `7ab216b`; mockup canvas https://claude.ai/artifact/45bDg1NHuGd1U4CKimwJcD (private to Jon).
 
-### 2026-12-07 18:16 · A1: Scaffold, tests and deploy · Evan + Claude Code (Opus 5.5)
+### 2026-12-07 18:18 · A1: Scaffold, tests and deploy · Evan + Claude Code (Opus 5.5)
 - **Did:** Scaffolded Vite 8 + React 19 + TypeScript 7 from the `react-ts` template beside our docs. Added Tailwind 4, React Router 8, `qrcode.react`, `lucide-react`, Vitest 5 + Testing Library + jsdom, the `@/` alias, the `/pass_it_back/` base, shadcn-named theme tokens in `src/styles/globals.css`, `cn()`, a smoke test and the GitHub Pages workflow (test → build → deploy).
 - **Decided:** Neutral placeholder palette (deep green primary on warm off-white, all AA). Display face is a serif stack (Georgia) so Inter/system-ui is never the display face, even before the Make port. **Why:** the plain build should already follow the visual rules; Part C swaps the values.
 - **Setup on Evan's laptop (WSL):** Git in WSL couldn't reach Windows' credential manager, so the repo's local git config now points at `C:\Program Files\Git\mingw64\bin\git-credential-manager.exe`. Pushing works.
@@ -80,19 +80,19 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **AI:** Claude wrote the seed and checked the constraints; the numbers come from spec §5.6.
 - **Evidence:** `src/data/seed.test.ts`; 11 tests passing.
 
-### 2026-12-07 18:26 · A3: Matching and status rules · Evan + Claude Code (Opus 5.5)
+### 2026-12-07 18:24 · A3: Matching and status rules · Evan + Claude Code (Opus 5.5)
 - **Did:** `src/store/logic.ts`: pure functions for nicknames, counts, demand, hub sorting, asking, giving, hub check-in and "It fits!". 18 tests with small inline fixtures, which failed and then passed (29 in total).
 - **Decided:** A hub check-in compares codes after normalizing **both** sides, and only looks at the selected hub's drop-offs. **Why:** a person typing "dr4y" or a code from another hub gets a clear answer instead of checking in the wrong gear.
 - **AI:** Claude wrote the tests from the plan's list, then the rules from spec §5.5. Every function returns new objects; one test checks that the input isn't mutated.
 - **Evidence:** `src/store/logic.test.ts`.
 
-### 2026-12-07 18:28 · A4: Demo-script test · Evan + Claude Code (Opus 5.5)
+### 2026-12-07 18:24 · A4: Demo-script test · Evan + Claude Code (Opus 5.5)
 - **Did:** `src/test/demoState.ts` (Maya, the DR4Y drop-off, 4Y cleats fixtures) and `src/store/demoScript.test.ts`, which replays the 2-minute demo against the rules: 23 → 24 kids waiting, "4 kids near you", Eastside first with "1 kid waiting here", matched → ready → fits, and the thank-you.
 - **Decided:** This test's numbers come from the spec and must never be edited to make it pass. **Why:** it's the safety net for Jon's port.
 - **AI:** Claude wrote it. It passed on the first run, which confirms that A2's seed and A3's rules agree with the spec.
 - **Evidence:** 30 tests passing.
 
-### 2026-12-07 18:32 · A5: Saving and the store hook · Evan + Claude Code (Opus 5.5)
+### 2026-12-07 18:26 · A5: Saving and the store hook · Evan + Claude Code (Opus 5.5)
 - **Did:** `src/store/storage.ts` (`loadData` / `saveData` under `pass-it-back:v1`) and `src/store/StoreProvider.tsx` with `usePassItBack()`. 8 storage tests (missing key, junk JSON, wrong shapes, throwing storage, no storage, round trip, returns a copy) and 2 provider tests (a reload keeps the demo state; two quick asks make two records).
 - **Decided:** Save **synchronously** inside each action, not in an effect, and keep the latest data in a ref. **Why:** a refresh right after a tap never loses it, and a double tap never reads stale data.
 - **AI:** Claude wrote the tests first and then the code. **Review Focus #2** (storage unavailable or corrupt) is covered.
@@ -121,7 +121,7 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **AI:** Claude read the Canva slides, built the mockups and rewrote the plan sections. Jon chose the look and approved adopting the layout.
 - **Evidence:** commit `805b7bf` (plan); mockup canvas (private to Jon), row "Game Day × your Grant Helper layout".
 
-### 2026-12-07 18:40 · A6: App shell, routes and Home · Evan + Claude Code (Opus 5.5)
+### 2026-12-07 18:31 · A6: App shell, routes and Home · Evan + Claude Code (Opus 5.5)
 - **Did:** Hash-routed shell (`StoreProvider` > `HashRouter` > `AppRoutes`) with a phone-width column centered on a toned page from 600 px. Header (wordmark, "My activity" with an attention dot plus hidden "(updates)" text), footer (For hubs · About · Reset demo, with a polite "Demo reset" announcement), the status label table in `src/lib/labels.ts`, `StatusChip`, `StatTile`, `BigChoiceButton` and Home. Test harness: `renderAt()` + `DataProbe`, a copy test (banned words, no emoji) and Home tests (counts, reset 24 → 23, unknown route → Home).
 - **Decided:**
   - A placeholder `/need` screen so this commit's "I need gear" test passes before A7.
@@ -129,7 +129,7 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **AI:** Claude built the screens and checked them in headless Chrome at 390 px, 320 px and 1280 px (no horizontal overflow).
 - **Evidence:** 45 tests passing.
 
-### 2026-12-07 19:05 · A6 (redone): Game Day theme, phone + laptop shell, Home dashboard · Evan + Claude Code (Opus 5.5)
+### 2026-12-07 18:36 · A6 (redone): Game Day theme, phone + laptop shell, Home dashboard · Evan + Claude Code (Opus 5.5)
 - **Did:** Pulled Jon's new A6–A10 and rebuilt A6 to match:
   - the real Game Day tokens, Barlow Condensed + Inter, the chamfer utilities with inset focus rings, and the mowed-field stripes
   - `useIsDesktop()` (900 px) switching between header/footer and a `SideNav` with an active pill, a Volt "23" count chip, the attention dot, the QR pitch card and Reset demo
@@ -144,7 +144,7 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **AI:** Claude rebuilt the screens and checked them in headless Chrome at 390, 320 and 1440 px (no overflow; fonts load).
 - **Evidence:** 47 tests passing.
 
-### 2026-12-07 19:20 · A7: Ask for gear + pickup pass · Evan + Claude Code (Opus 5.5)
+### 2026-12-07 18:40 · A7: Ask for gear + pickup pass · Evan + Claude Code (Opus 5.5)
 - **Did:** `NeedGearFlow` (sport → item → size → nickname → hub → review), `PickupPassScreen`, and the components `StepHeader` (Back, "Step X of 6", `SegmentedBar`), `OptionTile`, `SizeChip`, `HubCard`, `StatusTimeline` and `CodePass` (+ `PassNotFound`). The routes `/need` and `/request/:id`; `/need` added to the copy test. 6 new tests: happy path, progress, Back, blank nickname, double tap, unknown pass.
 - **Decided:**
   - The review step has a "Change" button on each row that jumps back to that question (heuristic: user control, edit from review).
@@ -154,7 +154,7 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **AI:** Claude wrote the tests, then the screens, then clicked through in headless Chrome at 390, 320 and 1440 px (no overflow).
 - **Evidence:** 54 tests passing.
 
-### 2026-12-07 19:40 · A8: Give gear, demand reveal, drop-off pass · Evan + Claude Code (Opus 5.5)
+### 2026-12-07 18:44 · A8: Give gear, demand reveal, drop-off pass · Evan + Claude Code (Opus 5.5)
 - **Did:** `GiveGearFlow` (sport → item → size → condition → reveal → hub → review), `DemandReveal` (Pitch Green hero, Volt count-up, jersey-patch initials, the full sentence in the DOM for screen readers), `MatchChecklist` ("Matched by size · 3 of 3 fit"), `DropoffPassScreen` (ticket, hub, "What to bring", the family's thank-you), and the routes `/give` and `/donation/:id`. 4 new tests: happy path, nobody waiting, singular, unknown pass.
 - **Decided:**
   - The reveal step's heading is "Here's who it could help". The big number is `aria-hidden`; one sentence carries the meaning for screen readers.
@@ -164,7 +164,7 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **AI:** Claude wrote the tests and screens and checked them in headless Chrome at 390 px and 1440 px (no overflow).
 - **Evidence:** 59 tests passing.
 
-### 2026-12-07 20:00 · A9: My activity + Hub desk · "screens done" · Evan + Claude Code (Opus 5.5)
+### 2026-12-07 18:49 · A9: My activity + Hub desk · "screens done" · Evan + Claude Code (Opus 5.5)
 - **Did:** `ActivityScreen` ("Gear I asked for" / "Gear I gave", side by side on laptops; "It fits!" opens three preset thank-yous with Heart / Trophy / Smile icons; the donor's card shows "Maya's family says: …"), `HubDeskScreen` (hub select, one-tap "Check in" on expected drop-offs, a forgiving code form, results in a polite live region, a "Ready for pickup" list) and `ActivityCard`. `/activity` and `/hub` added to the copy test. 6 new tests (67 in total).
 - **Ran the full §5.7 demo in real Chrome at 390×844** from Reset demo: 23 → 24 kids, "4 kids near you need size 4Y cleats", Eastside "1 kid waiting here", drop-off pass "Matched to Maya", hub check-in "Matched to Maya: ready for pickup.", My activity "Ready for pickup" → "It fits!" → thank-you, the donor card shows it, back to 23. All 14 checks passed.
 - **Decided:**
@@ -174,12 +174,12 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **AI:** Claude wrote the tests and screens, then drove Chrome through the whole demo with Playwright to verify it and capture the screenshots.
 - **Screens done:** from here on, Jon's port owns the screen files.
 
-### 2026-12-07 20:10 · A10: About · Evan + Claude Code (Opus 5.5)
+### 2026-12-07 18:51 · A10: About · Evan + Claude Code (Opus 5.5)
 - **Did:** `AboutScreen` at `/about` in Home's card style: "Why this matters" (the Aspen / Project Play statistic, quoted with a link to the source), "How it works", "What's real and what's demo" (with its own Reset demo button), and "Who made this" (Jonathan Cheruiyot, Evan Soreefan, Sai Porumamilla, and the Food for Kicks line). 1 test (68 in total).
 - **Decided:** The source link opens in a new tab and says so to screen readers. `/about` stays out of `COPY_PATHS`, because it quotes "low-income" as research (the plan's one exception).
 - **AI:** Claude wrote the test and the page and checked it at 390, 320 and 1440 px (no overflow).
 
-### 2026-12-07 20:30 · A11: Whole-build review · Evan + Claude Code (Opus 5.5)
+### 2026-12-07 19:00 · A11: Whole-build review · Evan + Claude Code (Opus 5.5)
 - **Did:** Ran `/code-review high` over every commit since `eee9032`, against the spec and the plan's Review Focus list. It found 10 issues: 2 important and 8 minor.
 - **Fixed here** (store / lib / tests), each with a test that fails first:
   - **Important: old saved data could white-screen the app.** `loadData` only checked `id` + `status`, so a record whose item, size or hub no longer exists (say, after the port renames an id) passed, then threw in a render, with Reset demo unreachable. Now every record is validated against the catalog, the hubs and the allowed statuses / conditions, and falls back to the seed. Also added `DemoErrorBoundary` around the app: a render crash shows "Something went wrong" + **Reset demo** instead of a white page.

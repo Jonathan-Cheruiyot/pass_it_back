@@ -13,7 +13,7 @@
 
 **Jon (repo owner):**
 - [x] Settings → General → Danger Zone → **Change visibility → Public** *(confirmed public)*
-- [ ] Settings → Pages → Build and deployment → Source: **GitHub Actions** — **still off as of 8:15 PM.** Every run passes tests + build, then stops at `configure-pages`. After switching it on, re-run the latest workflow.
+- [ ] Settings → Pages → Build and deployment → Source: **GitHub Actions** — **still off as of 7:20 PM.** Every run passes tests + build, then stops at `configure-pages`. After switching it on, re-run the latest workflow.
 - [x] Settings → Collaborators → **Add Evan and Sai** (they accept the email invite) *(Evan can push)*
 
 **Together:**
