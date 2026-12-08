@@ -36,8 +36,11 @@
   --font-body: 'Inter', sans-serif;
   --hairline: rgba(11, 93, 59, 0.07);
 }
-.light {
-  color: var(--foreground);
+/* In a layer so Tailwind's text-* utilities still win inside a `.light` subtree. */
+@layer base {
+  .light {
+    color: var(--foreground);
+  }
 }
 
 /* Dark mode ("night game"): toggled by the `dark` class on <html> (index.html sets it before first paint).

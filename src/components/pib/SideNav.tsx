@@ -64,7 +64,7 @@ export function SideNav() {
       </div>
 
       <div>
-        <ThemeToggle className="mb-2 w-full border border-border" />
+        <ThemeToggle className="mb-2 w-full px-3" />
         <button type="button" onClick={reset} className="flex min-h-11 w-full items-center justify-center border border-border px-3 text-sm font-semibold hover:bg-muted">
           Reset demo
         </button>
