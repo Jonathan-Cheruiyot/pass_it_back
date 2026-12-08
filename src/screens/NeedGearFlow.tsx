@@ -119,7 +119,7 @@ export function NeedGearFlow() {
               autoComplete="off"
               aria-describedby="nickname-help"
               onChange={e => setNickname(e.target.value)}
-              className="chamfer-sm block min-h-13 w-full border-0 bg-card px-4 text-xl ring-2 ring-border focus-visible:ring-0"
+              className="chamfer-sm block min-h-13 w-full border-0 bg-card px-4 text-xl ring-2 ring-muted-foreground focus-visible:ring-0"
             />
             <p id="nickname-help" className="text-sm text-muted-foreground">First name or nickname only. No forms, no paperwork.</p>
           </div>

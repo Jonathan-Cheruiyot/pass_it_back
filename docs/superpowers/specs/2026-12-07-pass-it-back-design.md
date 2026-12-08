@@ -276,7 +276,7 @@ The status labels users see:
 | Status | Label |
 |---|---|
 | `waiting` | "Waiting for a match" |
-| `matched` | "Matched: gear is on its way to your hub" |
+| `matched` | "Matched: on its way" |
 | `ready` | "Ready for pickup" |
 | `fits` | "Picked up: it fits!" |
 

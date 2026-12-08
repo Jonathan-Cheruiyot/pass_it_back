@@ -39,7 +39,7 @@ export function SideNav() {
               <Icon aria-hidden="true" className="size-5 shrink-0" />
               <span className="flex-1">{label}</span>
               {to === '/give' && (
-                <span role="img" aria-label={`${kidsWaiting} kids waiting`} className="chamfer-sm bg-accent px-2 py-0.5 font-display text-sm font-bold text-accent-foreground">
+                <span role="img" aria-label={`${kidsWaiting} ${kidsWaiting === 1 ? 'kid' : 'kids'} waiting`} className="chamfer-sm bg-accent px-2 py-0.5 font-display text-sm font-bold text-accent-foreground">
                   {kidsWaiting}
                 </span>
               )}

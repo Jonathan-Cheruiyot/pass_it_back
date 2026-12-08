@@ -5,7 +5,7 @@ import { Link, useParams } from 'react-router'
 import { CodePass, PassNotFound } from '@/components/pib/CodePass'
 import { StatusChip } from '@/components/pib/StatusChip'
 import { StatusTimeline } from '@/components/pib/StatusTimeline'
-import { gearName } from '@/data/catalog'
+import { gearName, sizeLabel } from '@/data/catalog'
 import { hubById } from '@/data/hubs'
 import type { RequestStatus } from '@/data/types'
 import { requestStatusInfo } from '@/lib/labels'
@@ -30,7 +30,7 @@ export function PickupPassScreen() {
     <div className="mx-auto max-w-[560px] space-y-5">
       <div className="space-y-3">
         <h1 className="font-display text-4xl leading-tight font-extrabold">{heading(request.status, request.nickname)}</h1>
-        <p className="text-muted-foreground">{gearName(request.itemId)}, size {request.size}</p>
+        <p className="text-muted-foreground">{gearName(request.itemId)}, {sizeLabel(request.size)}</p>
         <div aria-live="polite">
           <StatusChip {...requestStatusInfo(request.status)} />
         </div>

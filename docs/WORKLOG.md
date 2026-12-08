@@ -211,3 +211,16 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **Did:** Jon switched GitHub Pages on (Settings → Pages → Source: GitHub Actions). This commit triggers a fresh deploy of `main`.
 - **Why it was failing:** every earlier run passed `npm test` and `npm run build`, then failed at `configure-pages` because Pages was still off.
 - **AI:** Claude tried to turn Pages on through the GitHub API with the saved git login. Claude Code's safety check blocked that, so Jon flipped the setting himself.
+
+### 2026-12-07 23:00 · Review items handed to Jon: fixed · Jon + Claude Code (Opus 5.5)
+- **Did:** Fixed the 7 screen-file items from the A11 review, each with a test that failed first (7 new tests; 83 passing; clean build).
+  1. **Passes said "size Size 5" for balls.** Both passes now use `sizeLabel()`: "Soccer ball, Size 5", "Soccer cleats, Size 4Y".
+  2. **Hub desk, repeated wrong code.** A wrong code stays in the box so a typo can be fixed, and the box clears only after a check-in. A repeated result is blanked and set again, so screen readers announce it every time.
+  3. **Home said "1 kids".** It now reads "1 kid near you needs gear." The sidebar count's label is singular too.
+  4. **"Laces tied together" showed for bats and balls.** It now shows only for cleats and shoes.
+  5. **Focus was lost when a button disappeared.**
+     - After a thank-you is sent, focus moves to that card's heading.
+     - After a Hub desk row is checked in, focus moves to the result line.
+  6. **Wording mismatch.** Kept "Matched: on its way" (the UI, the plan and the guidelines) and updated spec §5.5 to match.
+  7. **Form-field borders were 1.38:1.** The nickname input, hub select and code input now use `ring-muted-foreground` (`#4B5563` on white, about 7.6:1, above the 3:1 that WCAG 1.4.11 needs).
+- **AI:** Claude (Opus) wrote the tests and the fixes. Jon approved doing them tonight.

@@ -1,7 +1,7 @@
 /* Why: hub staff are busy volunteers at a front desk. The expected drop-offs are listed so most
    check-ins are one tap, a typed code forgives case and spaces, and every result is one plain
    sentence in a live region ("No drop-off with that code at this hub."), never a silent failure. */
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useRef, useState } from 'react'
 import { itemById, sizeLabel } from '@/data/catalog'
 import { HUBS } from '@/data/hubs'
 import type { CheckInResult } from '@/store/logic'
@@ -34,11 +34,27 @@ export function HubDeskScreen() {
   const expected = data.donations.filter(x => x.hubId === hubId && x.status === 'pledged').sort((a, b) => a.createdAt - b.createdAt)
   const ready = data.requests.filter(r => r.hubId === hubId && r.status === 'ready').sort((a, b) => a.createdAt - b.createdAt)
 
-  const run = (raw: string) => setMessage(describe(checkIn(hubId, raw)))
+  const resultRef = useRef<HTMLParagraphElement>(null)
+
+  // A live region stays silent when the same sentence is set twice, so a repeated result is
+  // blanked first and set again a beat later; staff hear "No drop-off…" every time they try.
+  const announce = (text: string) => {
+    if (text === message) {
+      setMessage('')
+      window.setTimeout(() => setMessage(text), 60)
+    } else {
+      setMessage(text)
+    }
+  }
+  const run = (raw: string): CheckInResult => {
+    const result = checkIn(hubId, raw)
+    announce(describe(result))
+    return result
+  }
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
-    run(code)
-    setCode('')
+    // Keep a wrong code in the box so a typo can be fixed; clear it only after a check-in.
+    if (run(code).kind === 'checked-in') setCode('')
   }
 
   return (
@@ -55,7 +71,7 @@ export function HubDeskScreen() {
               setHubId(e.target.value)
               setMessage('')
             }}
-            className="chamfer-sm min-h-12 w-full max-w-sm bg-card px-3 text-lg ring-2 ring-border focus-visible:ring-0"
+            className="chamfer-sm min-h-12 w-full max-w-sm bg-card px-3 text-lg ring-2 ring-muted-foreground focus-visible:ring-0"
           >
             {HUBS.map(h => <option key={h.id} value={h.id}>{h.name}</option>)}
           </select>
@@ -73,13 +89,13 @@ export function HubDeskScreen() {
             autoCapitalize="characters"
             spellCheck={false}
             placeholder="e.g. K7Q4"
-            className="chamfer-sm block min-h-12 w-full bg-card px-3 font-mono text-xl tracking-widest uppercase placeholder:normal-case placeholder:tracking-normal ring-2 ring-border focus-visible:ring-0"
+            className="chamfer-sm block min-h-12 w-full bg-card px-3 font-mono text-xl tracking-widest uppercase placeholder:normal-case placeholder:tracking-normal ring-2 ring-muted-foreground focus-visible:ring-0"
           />
         </div>
         <button type="submit" className={checkInButton}>Check in</button>
       </form>
 
-      <p role="status" aria-live="polite" aria-label="Check-in result" className="min-h-6 font-semibold text-primary-deep">{message}</p>
+      <p ref={resultRef} tabIndex={-1} role="status" aria-live="polite" aria-label="Check-in result" className="min-h-6 font-semibold text-primary-deep">{message}</p>
 
       <div className="grid gap-5 min-[900px]:grid-cols-2">
         <section aria-labelledby="expected-heading" className="chamfer-lg space-y-3 bg-card p-5">
@@ -94,7 +110,16 @@ export function HubDeskScreen() {
                     <span className="block font-semibold">{gearPhrase(x.itemId, x.size)}</span>
                     <span className="block font-mono text-sm tracking-widest text-muted-foreground">{x.code}</span>
                   </span>
-                  <button type="button" onClick={() => run(x.code)} aria-label={`Check in ${x.code}`} className={checkInButton}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      run(x.code)
+                      // This row (and its button) disappears, so focus goes to the result line.
+                      window.setTimeout(() => resultRef.current?.focus(), 0)
+                    }}
+                    aria-label={`Check in ${x.code}`}
+                    className={checkInButton}
+                  >
                     Check in
                   </button>
                 </li>

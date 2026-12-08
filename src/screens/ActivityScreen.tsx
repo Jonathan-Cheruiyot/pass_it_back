@@ -59,10 +59,13 @@ export function ActivityScreen() {
                       <button
                         key={t}
                         type="button"
-                        onClick={() => {
+                        onClick={e => {
+                          const heading = e.currentTarget.closest('article')?.querySelector<HTMLElement>('h3')
                           confirmFit(r.id, t)
                           setChoosing(null)
                           setThanked(`Thank-you sent: ${t}`)
+                          // These buttons disappear, so focus returns to the card instead of the page top.
+                          window.setTimeout(() => heading?.focus(), 0)
                         }}
                         className="chamfer-sm flex min-h-11 w-full items-center gap-3 bg-tint-volt px-4 text-left font-semibold hover:bg-accent"
                       >

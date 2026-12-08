@@ -43,7 +43,7 @@ export function HomeScreen() {
         </svg>
         <h1 className="relative font-display text-4xl leading-[1.05] font-extrabold sm:text-5xl">
           {greeting(hour)}.{' '}
-          <mark className="bg-accent px-1.5 text-accent-foreground">{kidsWaiting} kids</mark> near you need gear.
+          <mark className="bg-accent px-1.5 text-accent-foreground">{kidsWaiting} {kidsWaiting === 1 ? 'kid' : 'kids'}</mark> near you {kidsWaiting === 1 ? 'needs' : 'need'} gear.
         </h1>
         <p className="relative mt-3 max-w-prose text-lg text-muted-foreground">
           Outgrown gear, matched by size and picked up at a hub nearby. No forms, no paperwork.

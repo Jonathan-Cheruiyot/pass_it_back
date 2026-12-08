@@ -5,7 +5,7 @@ import { Heart } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { CodePass, PassNotFound } from '@/components/pib/CodePass'
 import { StatusChip } from '@/components/pib/StatusChip'
-import { gearName } from '@/data/catalog'
+import { gearName, sizeLabel } from '@/data/catalog'
 import { hubById } from '@/data/hubs'
 import { donationStatusInfo } from '@/lib/labels'
 import { usePassItBack } from '@/store/StoreProvider'
@@ -17,13 +17,15 @@ export function DropoffPassScreen() {
   if (!donation) return <PassNotFound />
   const hub = hubById(donation.hubId)
   const kid = donation.requestId ? data.requests.find(r => r.id === donation.requestId) : undefined
+  // Only footwear has laces; asking for them on a bat or a ball reads like a form letter.
+  const hasLaces = /-(cleats|shoes)$/.test(donation.itemId)
 
   return (
     <div className="mx-auto max-w-[560px] space-y-5">
       <div className="space-y-3">
         <h1 className="font-display text-4xl leading-tight font-extrabold">Thanks! Drop off at {hub.name}.</h1>
         <p className="text-muted-foreground">
-          {gearName(donation.itemId)}, size {donation.size}
+          {gearName(donation.itemId)}, {sizeLabel(donation.size)}
           {kid && donation.status !== 'picked-up' && <> · Matched to {kid.nickname}, who's waiting at this hub.</>}
         </p>
         <div aria-live="polite">
@@ -45,7 +47,7 @@ export function DropoffPassScreen() {
         <p className="mt-1 text-lg font-semibold">{hub.name}</p>
         <p>{hub.address}</p>
         <p className="text-sm text-muted-foreground">{hub.hours}</p>
-        <p className="mt-3 text-sm">What to bring: clean gear, laces tied together.</p>
+        <p className="mt-3 text-sm">What to bring: clean gear{hasLaces ? ', laces tied together' : ''}.</p>
       </section>
 
       <div className="flex flex-wrap gap-3">
