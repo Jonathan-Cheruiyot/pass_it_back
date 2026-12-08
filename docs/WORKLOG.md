@@ -224,3 +224,11 @@ Every task ends with an entry here. Tuesday's documentation is written from this
   6. **Wording mismatch.** Kept "Matched: on its way" (the UI, the plan and the guidelines) and updated spec §5.5 to match.
   7. **Form-field borders were 1.38:1.** The nickname input, hub select and code input now use `ring-muted-foreground` (`#4B5563` on white, about 7.6:1, above the 3:1 that WCAG 1.4.11 needs).
 - **AI:** Claude (Opus) wrote the tests and the fixes. Jon approved doing them tonight.
+
+### 2026-12-08 01:05 · Documentation drafted · Jon + Claude Code (Sonnet 5.5)
+- **Did:**
+  - Drafted the Project 3 documentation in the Project 2 format and saved it as `docs/documentation/Pass-It-Back-Documentation.docx` (editable) and `.pdf` (26 pages).
+  - Captured 32 screenshots of the live site walking the full demo, 16 at phone size (390 px) and 16 at laptop size (1440 px), into `docs/process/final/`.
+- **Left for the team:** seven highlighted `[TEAM TO FILL]` spots. They cover the think-aloud feedback (who, quotes and what we changed), the demo video link, and optional paper sketches. No feedback quotes were written, because none have been collected.
+- **Decided:** Figma Make is described as "tried, judged our own mockups closer to the look, not used". The team should confirm that matches what happened.
+- **AI:** Claude drafted the text from this log, the spec and the plan. The team checks every claim, fills in the placeholders and owns the final wording.
