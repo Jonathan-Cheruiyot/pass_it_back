@@ -8,10 +8,7 @@ Each prompt costs **AI credits**, so:
 **Before you start**
 1. Create a new Make file named **Pass It Back**.
 2. Open the code view → `guidelines/Guidelines.md` and paste in `design/figma-make/Guidelines.md`. The visual direction is already filled in.
-3. **Attach the mockups.** Screenshot these 3 artboards from the design canvas and attach them to Prompt 1:
-   - desktop Home
-   - phone Home
-   - phone demand reveal
+3. **Attach the mockups** to Prompt 1: `design/mockups/png/chosen-1-home-laptop.png`, `chosen-2-home-phone.png` and `chosen-3-reveal-phone.png`.
 4. Preview at a **phone size (390 px)** first, then check a **laptop size (1440 px)** as you go.
 
 ---

@@ -49,7 +49,7 @@ If the live link shows a 404, Pages isn't on yet. Go to Settings → Pages → S
 - [ ] Sai, alongside: optional paper sketches (Task B1), test each deploy on a phone, keep the WORKLOG honest.
 
 **Jon (Figma Make):**
-- [ ] B2: paste the Guidelines, attach the 3 remix mockup screenshots, run Prompt 1, screenshot the first draft
+- [ ] B2: paste the Guidelines, attach the 3 `design/mockups/png/chosen-*.png` images, run Prompt 1, screenshot the first draft
 - [ ] B3: run Prompts 2–6, then 8, in order (watch your credits)
 - [ ] B4: Push to GitHub (`pass-it-back-make`) and screenshot every screen
 

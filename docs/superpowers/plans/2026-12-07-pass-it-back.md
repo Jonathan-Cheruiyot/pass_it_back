@@ -707,7 +707,7 @@ Run: `npm test` → all pass.
 
 ### Task A6: App shell (phone + laptop layouts), routes and the Home dashboard
 
-The team picked the look: **Game Day, in the layout of Jon's Grant Helper project**. Mockups are on Jon's design canvas (ask him to share it); the rules are in `design/figma-make/Guidelines.md` → "Visual direction". This task sets the **real** colors, fonts and shapes now, so the app looks right even before the Figma Make port.
+The team picked the look: **Game Day, in the layout of Jon's Grant Helper project**. **Match the mockups in `design/mockups/`**: `chosen-1-home-laptop`, `chosen-2-home-phone` and `chosen-3-reveal-phone`. Open the `.html` files for exact colors, sizes and spacing; the PNGs are in `png/`. The rules are in `design/figma-make/Guidelines.md` → "Visual direction". This task sets the **real** colors, fonts and shapes now, so the app looks right even before the Figma Make port.
 
 **Files:**
 - Create:
