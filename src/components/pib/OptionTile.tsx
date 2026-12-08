@@ -17,7 +17,7 @@ export function OptionTile({ label, description, icon: Icon, selected, onSelect 
       aria-pressed={selected ?? false}
       onClick={onSelect}
       className={cn(
-        'chamfer-md flex min-h-16 w-full items-center gap-4 px-4 py-3 text-left transition-colors',
+        'chamfer-md flex min-h-16 w-full items-center gap-4 px-4 py-3 text-left transition-[color,background-color,scale] active:duration-0',
         selected ? 'bg-primary text-primary-foreground' : 'bg-card hover:bg-tint-turf',
       )}
     >

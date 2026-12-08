@@ -134,6 +134,44 @@ body {
   letter-spacing: 0.08em;
 }
 
+/* Motion (see the ui-animation skill: mblode/agent-skills). Curves are named so screens stay consistent. */
+:root {
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Press feedback: cut-corner buttons and links shrink a touch the instant they're pressed, and ease
+   back on release. In a layer so a component's own transition-* utility wins (list `scale` in it). */
+@layer base {
+  :where(button, a[class*='chamfer-']):not([role='switch']) {
+    touch-action: manipulation;
+    transition: scale 160ms var(--ease-enter);
+  }
+  :where(button, a[class*='chamfer-']):not([role='switch'], :disabled):active {
+    scale: 0.97;
+    transition-duration: 0ms;
+  }
+}
+
+/* Ask/give steps slide in from the side they came from (forward: from the right). Entry only, so a
+   tap never waits on an exit animation; the reduced-motion rule below makes it instant. */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    translate: var(--step-from) 0;
+  }
+}
+.step-in,
+.step-in-back {
+  animation: step-in 220ms var(--ease-move);
+}
+.step-in {
+  --step-from: 24px;
+}
+.step-in-back {
+  --step-from: -24px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
