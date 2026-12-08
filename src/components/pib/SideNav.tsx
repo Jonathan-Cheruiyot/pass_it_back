@@ -6,6 +6,7 @@ import { useResetDemo } from '@/lib/useResetDemo'
 import { cn } from '@/lib/utils'
 import { usePassItBack } from '@/store/StoreProvider'
 import { Wordmark } from './AppHeader'
+import { ThemeToggle } from './ThemeToggle'
 
 const LINKS: { to: string; label: string; icon: LucideIcon; end?: boolean }[] = [
   { to: '/', label: 'Home', icon: Home, end: true },
@@ -56,13 +57,14 @@ export function SideNav() {
 
       <div className="chamfer-md mt-auto space-y-3 bg-primary p-4 text-primary-foreground">
         <p className="font-display text-xl leading-tight font-bold">Every season, good cleats sit in closets while kids sit out.</p>
-        <div className="w-fit bg-card p-2">
+        <div className="light w-fit bg-card p-2">
           <QRCodeSVG value={LIVE_URL} size={112} title="QR code to the live site" fgColor="#063D27" />
         </div>
         <p className="label-caps text-sm text-accent">Scan to try it on your phone</p>
       </div>
 
       <div>
+        <ThemeToggle className="mb-2 w-full border border-border" />
         <button type="button" onClick={reset} className="flex min-h-11 w-full items-center justify-center border border-border px-3 text-sm font-semibold hover:bg-muted">
           Reset demo
         </button>

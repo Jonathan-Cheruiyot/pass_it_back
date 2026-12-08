@@ -14,7 +14,7 @@ export function MatchChecklist({ items }: { items: string[] }) {
       <ul className="space-y-2">
         {items.map(item => (
           <li key={item} className="flex items-start gap-2">
-            <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" strokeWidth={3} />
+            <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-ink" strokeWidth={3} />
             <span>
               <strong className="font-semibold">Fits:</strong> <span>{item}</span>
             </span>

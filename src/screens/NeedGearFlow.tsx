@@ -157,7 +157,7 @@ export function NeedGearFlow() {
               <div key={row.term} className="flex items-center gap-3 py-3">
                 <dt className="label-caps w-24 shrink-0 text-sm text-muted-foreground">{row.term}</dt>
                 <dd className="flex-1 font-semibold">{row.value}</dd>
-                <button type="button" onClick={() => goTo(row.at)} aria-label={`Change ${row.term.toLowerCase()}`} className="min-h-11 px-2 text-sm font-semibold text-primary underline underline-offset-4">
+                <button type="button" onClick={() => goTo(row.at)} aria-label={`Change ${row.term.toLowerCase()}`} className="min-h-11 px-2 text-sm font-semibold text-primary-ink underline underline-offset-4">
                   Change
                 </button>
               </div>

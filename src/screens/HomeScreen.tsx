@@ -36,7 +36,7 @@ export function HomeScreen() {
     <div className="flex flex-wrap gap-4">
       {/* 1. Greeting */}
       <section className="chamfer-lg relative flex-[2_1_520px] overflow-hidden bg-card p-5 sm:p-7">
-        <svg aria-hidden="true" viewBox="0 0 200 200" className="pointer-events-none absolute -top-16 -right-16 size-56 text-primary/10">
+        <svg aria-hidden="true" viewBox="0 0 200 200" className="pointer-events-none absolute -top-16 -right-16 size-56 text-primary-ink/10">
           {[30, 55, 80, 98].map(r => (
             <circle key={r} cx="100" cy="100" r={r} fill="none" stroke="currentColor" strokeWidth="2" />
           ))}
@@ -82,7 +82,7 @@ export function HomeScreen() {
             </li>
           ))}
         </ul>
-        <Link to="/give" className="mt-2 inline-flex min-h-11 items-center gap-1 font-semibold text-primary-deep underline underline-offset-4">
+        <Link to="/give" className="mt-2 inline-flex min-h-11 items-center gap-1 font-semibold text-primary-deep-ink underline underline-offset-4">
           Give one <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </section>
@@ -112,7 +112,7 @@ export function HomeScreen() {
         <ol className="mt-3 space-y-3">
           {HOW.map(({ n, title, text }) => (
             <li key={n} className="flex gap-3">
-              <span aria-hidden="true" className="font-display text-3xl leading-none font-extrabold text-primary">{n}</span>
+              <span aria-hidden="true" className="font-display text-3xl leading-none font-extrabold text-primary-ink">{n}</span>
               <span>
                 <span className="block font-semibold">{title}</span>
                 <span className="block text-sm text-muted-foreground">{text}</span>

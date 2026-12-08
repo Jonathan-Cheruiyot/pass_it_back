@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 
 const TONES: Record<Tone, string> = {
   waiting: 'bg-warning-bg text-warning',
-  progress: 'bg-tint-turf text-primary-deep',
+  progress: 'bg-tint-turf text-primary-deep-ink',
   done: 'bg-success-bg text-success',
 }
 

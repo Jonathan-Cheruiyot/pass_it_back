@@ -36,9 +36,9 @@ export function AboutScreen() {
         <section aria-labelledby="about-how-heading" className="chamfer-lg flex-[1_1_260px] bg-card p-5">
           <h2 id="about-how-heading" className={cardTitle}>How it works</h2>
           <ol className="mt-3 space-y-3">
-            <li><span className="font-display text-2xl font-extrabold text-primary">01 </span><strong>Ask.</strong> A family picks the sport, the gear and the size, and gives a nickname. No forms, no paperwork.</li>
-            <li><span className="font-display text-2xl font-extrabold text-primary">02 </span><strong>Give.</strong> A donor sees how many kids nearby need that exact size, then drops it off at a hub.</li>
-            <li><span className="font-display text-2xl font-extrabold text-primary">03 </span><strong>Pick up.</strong> The hub checks it in, it's matched to the next kid waiting, and the family picks it up with a code.</li>
+            <li><span className="font-display text-2xl font-extrabold text-primary-ink">01 </span><strong>Ask.</strong> A family picks the sport, the gear and the size, and gives a nickname. No forms, no paperwork.</li>
+            <li><span className="font-display text-2xl font-extrabold text-primary-ink">02 </span><strong>Give.</strong> A donor sees how many kids nearby need that exact size, then drops it off at a hub.</li>
+            <li><span className="font-display text-2xl font-extrabold text-primary-ink">03 </span><strong>Pick up.</strong> The hub checks it in, it's matched to the next kid waiting, and the family picks it up with a code.</li>
           </ol>
         </section>
 

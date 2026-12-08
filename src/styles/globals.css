@@ -4,14 +4,21 @@
  * Game Day theme (design/figma-make/Guidelines.md → Visual direction), contrast-checked.
  * Token names follow shadcn/ui so the Figma Make port (Part C) can drop values in.
  * Rule: Volt (--accent) is a fill, or text on Pitch Green only. Never Volt text on a light background.
+ * --primary is a fill behind white text; green *text* uses --primary-ink / --primary-deep-ink, which
+ * stay the same greens here and turn light in dark mode.
+ * `.light` re-applies these values to a subtree, e.g. the white QR tickets, which stay white in dark mode.
  */
-:root {
+:root,
+.light {
+  color-scheme: light;
   --background: #f3f3ec;
   --foreground: #111827;
   --card: #ffffff;
   --primary: #0b5d3b;
   --primary-foreground: #ffffff;
   --primary-deep: #063d27;
+  --primary-ink: #0b5d3b;
+  --primary-deep-ink: #063d27;
   --accent: #d4f53c;
   --accent-foreground: #111827;
   --muted: #edede4;
@@ -27,6 +34,35 @@
   --radius: 0.75rem;
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-body: 'Inter', sans-serif;
+  --hairline: rgba(11, 93, 59, 0.07);
+}
+.light {
+  color: var(--foreground);
+}
+
+/* Dark mode ("night game"): toggled by the `dark` class on <html> (index.html sets it before first paint).
+   Every text pair is >= 4.5:1. The one soft spot: a Pitch Green fill on a card is 2.97:1, so selected
+   tiles also show a check icon, never color alone. Volt and its ink text are unchanged. */
+.dark {
+  color-scheme: dark;
+  --background: #0b110e;
+  --foreground: #eceee6;
+  --card: #141c18;
+  --primary: #17734b;
+  --primary-deep: #0b5d3b;
+  --primary-ink: #7ddba6;
+  --primary-deep-ink: #a7ecc3;
+  --muted: #212b25;
+  --muted-foreground: #a9b4ad;
+  --border: #2f3b34;
+  --ring: #eceee6;
+  --tint-volt: #252d12;
+  --tint-turf: #143021;
+  --success: #6ee7a0;
+  --success-bg: #10301d;
+  --warning: #fcd34d;
+  --warning-bg: #3b2a0a;
+  --hairline: rgba(212, 245, 60, 0.04);
 }
 
 @theme inline {
@@ -36,6 +72,8 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-deep: var(--primary-deep);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-deep-ink: var(--primary-deep-ink);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
@@ -56,7 +94,7 @@
 body {
   background-color: var(--background);
   /* Faint diagonal hairlines: a mowed-field look. The only background texture. */
-  background-image: repeating-linear-gradient(-58deg, rgba(11, 93, 59, 0.07) 0 1px, transparent 1px 22px);
+  background-image: repeating-linear-gradient(-58deg, var(--hairline) 0 1px, transparent 1px 22px);
   color: var(--foreground);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
