@@ -178,3 +178,20 @@ Every task ends with an entry here. Tuesday's documentation is written from this
 - **Did:** `AboutScreen` at `/about` in Home's card style: "Why this matters" (the Aspen / Project Play statistic, quoted with a link to the source), "How it works", "What's real and what's demo" (with its own Reset demo button), and "Who made this" (Jonathan Cheruiyot, Evan Soreefan, Sai Porumamilla, and the Food for Kicks line). 1 test (68 in total).
 - **Decided:** The source link opens in a new tab and says so to screen readers. `/about` stays out of `COPY_PATHS`, because it quotes "low-income" as research (the plan's one exception).
 - **AI:** Claude wrote the test and the page and checked it at 390, 320 and 1440 px (no overflow).
+
+### 2026-12-07 20:30 · A11: Whole-build review · Evan + Claude Code (Opus 5.5)
+- **Did:** Ran `/code-review high` over every commit since `eee9032`, against the spec and the plan's Review Focus list. It found 10 issues: 2 important and 8 minor.
+- **Fixed here** (store / lib / tests), each with a test that fails first:
+  - **Important: old saved data could white-screen the app.** `loadData` only checked `id` + `status`, so a record whose item, size or hub no longer exists (say, after the port renames an id) passed, then threw in a render, with Reset demo unreachable. Now every record is validated against the catalog, the hubs and the allowed statuses / conditions, and falls back to the seed. Also added `DemoErrorBoundary` around the app: a render crash shows "Something went wrong" + **Reset demo** instead of a white page.
+  - **Important: `crypto.randomUUID` is missing over plain http** (e.g. testing on a phone via `npm run dev -- --host`) and on older Safari, which froze the submit. `makeId` now falls back to `getRandomValues`, then `Math.random`.
+  - **Reduced motion + double tap answered two questions.** `useStepper` now ignores an advance within 300 ms of the last step change when there's no animation delay.
+  - **The copy test missed word forms and the passes.** It now matches stems (qualified, applying, charities…) and also renders `/request/req-maya`, `/donation/don-demo`, `/activity` and `/hub` with the demo records.
+- **Handed to Jon** (screen files; his port owns them from "screens done"):
+  1. `PickupPassScreen` / `DropoffPassScreen` subtitle says "size Size 4" for balls. Use `sizeLabel(size)` from `@/data/catalog`.
+  2. `HubDeskScreen`: a repeated wrong code shows the identical message (no re-announce, looks like nothing happened), and the input is cleared even on "not found". Clear only on success, and re-announce, e.g. clear the message, then set it on the next tick.
+  3. `HomeScreen` greeting would say "1 kids" when one is waiting. Use the singular.
+  4. `DropoffPassScreen` "laces tied together" shows for bats and balls. Show it only for shoes and cleats.
+  5. Focus is lost when the thank-you group or a hub-desk row disappears after its button is used. Move focus to the card heading or the result line.
+  6. Spec §5.5 says "Matched: gear is on its way to your hub", but the plan's exact-copy table (and the UI) says "Matched: on its way". Pick one and update the spec, the guidelines and the UI together.
+- **Verified:** 76 tests passing; clean build; the full §5.7 demo re-run in Chrome with a page reload in the middle. State survives, and all 15 checks pass.
+- **AI:** The review agent (Claude Opus) found the issues. Claude Code wrote the fixes and tests. **We** chose to fix store/lib/tests now and route the screen items to Jon, per the plan's 9:00 ownership rule.

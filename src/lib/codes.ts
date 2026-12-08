@@ -13,6 +13,16 @@ export function normalizeCode(raw: string): string {
   return raw.toUpperCase().replace(/[\s-]/g, '')
 }
 
+/** 8 hex characters. crypto.randomUUID only exists over HTTPS/localhost and on newer browsers. */
+function randomHex8(): string {
+  const c = globalThis.crypto
+  if (typeof c?.randomUUID === 'function') return c.randomUUID().slice(0, 8)
+  if (typeof c?.getRandomValues === 'function') {
+    return Array.from(c.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, '0')).join('')
+  }
+  return Math.floor(Math.random() * 0x100000000).toString(16).padStart(8, '0')
+}
+
 export function makeId(prefix: 'req' | 'don'): string {
-  return `${prefix}-${crypto.randomUUID().slice(0, 8)}`
+  return `${prefix}-${randomHex8()}`
 }

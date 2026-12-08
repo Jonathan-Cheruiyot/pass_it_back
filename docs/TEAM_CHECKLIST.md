@@ -62,7 +62,7 @@ If the live link shows a 404, Pages isn't on yet. Go to Settings → Pages → S
   > Read the spec, then execute Part C of docs/superpowers/plans/2026-12-07-pass-it-back.md. The Make repo is github.com/Jonathan-Cheruiyot/pass-it-back-make.
 
 **Evan + Sai:**
-- [ ] A11: whole-build review (`/model opus`; the prompt is in the plan). Screen-file findings go to Jon.
+- [x] A11: whole-build review (`/model opus`; the prompt is in the plan). Screen-file findings go to Jon. **Done; 6 screen items for Jon are listed in the WORKLOG A11 entry.**
 - [ ] D1: think-aloud test with 1–3 people → `docs/feedback.md`
 - [x] A10: About (the desktop QR panel moved into the sidebar in A6)
 - [ ] Fix what the testers ran into

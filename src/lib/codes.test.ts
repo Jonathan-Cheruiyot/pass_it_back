@@ -15,3 +15,14 @@ test('makeId is prefixed and unique', () => {
   const a = makeId('req'), b = makeId('req')
   expect(a.startsWith('req-')).toBe(true); expect(a).not.toBe(b)
 })
+
+test('makeId still works where crypto.randomUUID is missing (plain http, older Safari)', () => {
+  const original = crypto.randomUUID
+  Object.defineProperty(crypto, 'randomUUID', { value: undefined, configurable: true })
+  try {
+    const a = makeId('don'), b = makeId('don')
+    expect(a).toMatch(/^don-[0-9a-f]{8}$/); expect(a).not.toBe(b)
+  } finally {
+    Object.defineProperty(crypto, 'randomUUID', { value: original, configurable: true })
+  }
+})

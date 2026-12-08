@@ -2,6 +2,7 @@ import { HashRouter, Navigate, Outlet, Route, Routes } from 'react-router'
 import { AppFooter } from '@/components/pib/AppFooter'
 import { AppHeader } from '@/components/pib/AppHeader'
 import { SideNav } from '@/components/pib/SideNav'
+import { DemoErrorBoundary } from '@/lib/DemoErrorBoundary'
 import { useIsDesktop } from '@/lib/useIsDesktop'
 import { AboutScreen } from '@/screens/AboutScreen'
 import { ActivityScreen } from '@/screens/ActivityScreen'
@@ -61,10 +62,12 @@ export function AppRoutes() {
 
 export default function App() {
   return (
-    <StoreProvider>
-      <HashRouter>
-        <AppRoutes />
-      </HashRouter>
-    </StoreProvider>
+    <DemoErrorBoundary>
+      <StoreProvider>
+        <HashRouter>
+          <AppRoutes />
+        </HashRouter>
+      </StoreProvider>
+    </DemoErrorBoundary>
   )
 }

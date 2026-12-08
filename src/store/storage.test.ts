@@ -44,3 +44,24 @@ test('loadData returns a copy of the seed', () => {
   expect(SEED.requests).toHaveLength(23)
   expect(SEED.requests[0].nickname).toBe('Leo')
 })
+
+test('records that no longer fit the catalog fall back to the seed (an old shape never crashes)', () => {
+  const good = structuredClone(SEED)
+  const variants: ((d: typeof good) => void)[] = [
+    d => { d.requests[0].itemId = 'renamed-item' },
+    d => { d.requests[0].hubId = 'closed-hub' },
+    d => { d.requests[0].size = 'XXL' },
+    d => { (d.requests[0] as { status: string }).status = 'lost' },
+    d => { (d.donations[0] as { status: string }).status = 'gone' },
+    d => { (d.donations[0] as { condition: string }).condition = 'mint' },
+    d => { (d.requests[0] as { nickname: unknown }).nickname = 7 },
+    d => { (d.donations[0] as { code: unknown }).code = null },
+    d => { (d.requests[0] as { createdAt: unknown }).createdAt = 'yesterday' },
+  ]
+  for (const breakIt of variants) {
+    const d = structuredClone(good)
+    breakIt(d)
+    expect(loadData(fake({ [STORAGE_KEY]: JSON.stringify(d) }))).toEqual(SEED)
+  }
+  expect(loadData(fake({ [STORAGE_KEY]: JSON.stringify(good) }))).toEqual(good)
+})
